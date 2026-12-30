@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  <strong>Biến TV Box cũ bỏ xó hoặc Mini PC tiết kiệm điện thành kho nhạc Lossless & đầu phát nhạc mạng cho cả nhà (~10 người nghe cùng lúc).</strong><br>
-  Điều khiển trực quan 100% bằng tiếng Việt trên Safari (iPhone), Chrome (Android) và máy tính.
+  <strong>Biến TV Box cũ bỏ xó hoặc Mini PC tiết kiệm điện thành Network Music Streamer & Kho nhạc Lossless cho cả nhà (~10 người nghe cùng lúc).</strong><br>
+  Hỗ trợ điều phối <strong>MPD • HQPlayer NAA • AirPlay • Roon Bridge • Spotify Connect • DLNA • Squeezelite</strong>, phát <strong>TIDAL • YouTube Music • Radio FLAC • .CUE / .ISO SACD</strong> trực quan 100% tiếng Việt trên Safari, Chrome & PC.
 </p>
 
 ### Thông Tin Dự Án (About)
@@ -24,6 +24,8 @@
 | **Phiên bản hiện tại** | `v1.0.0` ([CHANGELOG.md](CHANGELOG.md) • [Releases](https://github.com/letulong/T550Stream/releases)) |
 | **Gói cài đặt phát hành** | `t550stream_1.0.0_all.deb` • `T550Stream-v1.0.0.tar.gz` • `ghcr.io/letulong/t550stream:latest` |
 | **Phần cứng hỗ trợ** | **FPT Play Box T550** (Amlogic S905X2 `ARM64`) & **Mini PC iGam3 Intel N100** (`x86_64`) |
+| **Giao thức Streamer / Endpoint** | **MPD 6600**, **HQPlayer NAA**, **AirPlay (Shairport-Sync)**, **Roon Bridge**, **Spotify Connect**, **DLNA/UPnP**, **Squeezelite**, **Wi-Fi Portal** + **Claim DAC / Eco Standby** |
+| **Ngõ ra & Nguồn phát** | **USB Audio DAC (UAC2)**, **Optical SPDIF**, **HDMI** • **TIDAL (OAuth)**, **YouTube Music**, **Spotify Link**, **Radio FLAC** • Ổ cứng Read-Only (`ro`) `.CUE` / `.ISO SACD` |
 | **Hệ điều hành nền** | Armbian / Debian (`12`/`13` `arm64`), Ubuntu Server / Desktop (`22.04`/`24.04`) |
 | **Bảo mật & Giấy phép** | [MIT License](LICENSE) • [Security Policy](SECURITY.md) • [Contributing](CONTRIBUTING.md) • [Disclaimer](DISCLAIMER.md) |
 
