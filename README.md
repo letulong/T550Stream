@@ -1,6 +1,15 @@
 # T550Stream — Hồi Sinh FPT Play Box T550 & Mini PC iGam3 N100 Thành Đầu Phát Nhạc Gia Đình
 
 <p align="center">
+  <a href="https://github.com/letulong/T550Stream/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-1152d4?style=flat-square" alt="Release v1.0.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0e8a16?style=flat-square" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Hardware-T550%20ARM64%20%7C%20N100%20x86__64-0a66c2?style=flat-square" alt="T550 ARM64 and N100 x86_64">
+  <a href="https://github.com/letulong/T550Stream/actions/workflows/ci.yml"><img src="https://github.com/letulong/T550Stream/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+  <a href="https://github.com/letulong/T550Stream/pkgs/container/t550stream"><img src="https://img.shields.io/badge/Package-GHCR%20Docker-2496ed?style=flat-square" alt="GHCR Container"></a>
+  <a href="DISCLAIMER.md"><img src="https://img.shields.io/badge/Audio%20Modes-Software%20Labels%20Only-d97706?style=flat-square" alt="Disclaimer"></a>
+</p>
+
+<p align="center">
   <img src="app/static/og-share.jpg" alt="T550Stream — Pure Digital Audio & Mr. White Vibes" width="760">
 </p>
 
@@ -8,6 +17,15 @@
   <strong>Biến TV Box cũ bỏ xó hoặc Mini PC tiết kiệm điện thành kho nhạc Lossless & đầu phát nhạc mạng cho cả nhà (~10 người nghe cùng lúc).</strong><br>
   Điều khiển trực quan 100% bằng tiếng Việt trên Safari (iPhone), Chrome (Android) và máy tính.
 </p>
+
+### Thông Tin Dự Án (About)
+| Hạng mục | Chi tiết |
+|---|---|
+| **Phiên bản hiện tại** | `v1.0.0` ([CHANGELOG.md](CHANGELOG.md) • [Releases](https://github.com/letulong/T550Stream/releases)) |
+| **Gói cài đặt phát hành** | `t550stream_1.0.0_all.deb` • `T550Stream-v1.0.0.tar.gz` • `ghcr.io/letulong/t550stream:latest` |
+| **Phần cứng hỗ trợ** | **FPT Play Box T550** (Amlogic S905X2 `ARM64`) & **Mini PC iGam3 Intel N100** (`x86_64`) |
+| **Hệ điều hành nền** | Armbian / Debian (`12`/`13` `arm64`), Ubuntu Server / Desktop (`22.04`/`24.04`) |
+| **Bảo mật & Giấy phép** | [MIT License](LICENSE) • [Security Policy](SECURITY.md) • [Contributing](CONTRIBUTING.md) • [Disclaimer](DISCLAIMER.md) |
 
 > ⚠️ **TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM & QUY ƯỚC KỸ THUẬT ([DISCLAIMER.md](DISCLAIMER.md)):**
 > 1. **Tên gọi chuẩn âm thanh chưa kiểm định chất lượng:** Toàn bộ các nhãn hiển thị trong phần mềm như **`Bit-Perfect`**, **`Hi-Res Audio`**, **`MQA Passthrough`**, **`Native DSD`**, **`DoP`**, **`Ultra Low Jitter`** **CHỈ LÀ TÊN GỌI CHẾ ĐỘ CẤU HÌNH PHẦN MỀM** (tắt software mixer/EQ của MPD, giữ nguyên luồng số tới trình điều khiển ALSA), **CHƯA được đo kiểm định chất lượng âm thanh bằng thiết bị đo phòng Lab chuyên dụng** (Audio Precision, máy phân tích jitter, máy hiện sóng đo bit-transparency) và **không phải chứng nhận thương hiệu chính thức**.
@@ -188,6 +206,15 @@ sudo t550stream-passwd admin MatKhauMoiCuaBan
   sudo bash install.sh
   ```
 
+---
+
+### Cách 4 (Dành cho người dùng Docker / GitHub Packages)
+Image đa kiến trúc (`linux/amd64` cho Intel N100 & `linux/arm64` cho TV Box ARM64) được phát hành tại **GitHub Packages**:
+```bash
+docker pull ghcr.io/letulong/t550stream:latest
+```
+Hoặc dùng file [docker-compose.yml](docker-compose.yml) (chỉ đường dẫn thư mục nhạc của bạn và truyền `--device /dev/snd` nếu phát qua DAC).
+
 ⏳ **Chờ khoảng 2–4 phút** (tùy tốc độ mạng) để hệ thống tải `mpd`, `python3`, `alsa-utils`, thư viện âm thanh (`requirements.txt`) và bật các dịch vụ. Khi thấy khung sau hiện lên là thành công:
 
 ```text
@@ -293,20 +320,27 @@ Nếu bạn muốn đi quán cà phê hay cho bạn bè ở xa mở trình duy�
 ```text
 T550Stream/
 ├── VERSION                         # Phiên bản phát hành (1.0.0)
+├── CHANGELOG.md                    # Nhật ký thay đổi theo phiên bản
+├── SECURITY.md                     # Chính sách bảo mật & báo lỗi lỗ hổng
+├── CONTRIBUTING.md                 # Hướng dẫn đóng góp & kiểm thử cộng đồng
+├── DISCLAIMER.md                   # Tuyên bố miễn trừ trách nhiệm & quy ước tên gọi Bit-Perfect
+├── LICENSE                         # MIT License
 ├── requirements.txt                # Danh sách gói Python (mutagen, ytmusicapi, yt-dlp, tidalapi)
 ├── bootstrap.sh                    # Bộ tải & cài 1 dòng lệnh từ GitHub Releases
 ├── install.sh                      # Bộ cài hệ thống đa kiến trúc (ARM64 T550 & x86_64 N100)
-├── DISCLAIMER.md                   # Tuyên bố miễn trừ trách nhiệm & quy ước tên gọi Bit-Perfect
-├── LICENSE                         # MIT License
+├── Dockerfile                      # Container multi-arch cho GitHub Packages (amd64 & arm64)
+├── docker-compose.yml              # Mẫu chạy nhanh Docker kèm mount ổ nhạc & /dev/snd
 ├── docs/
 │   ├── GUIDE_T550.md               # Hướng dẫn chi tiết flash Armbian & cắm dây FPT Play Box T550
 │   └── GUIDE_N100.md               # Hướng dẫn chi tiết cài Ubuntu Server cho Mini PC iGam3 Intel N100
 ├── packaging/
 │   ├── build-deb.sh                # Đóng gói t550stream_<ver>_all.deb (Debian/Ubuntu ARM64 + x86_64)
 │   └── build-release.sh            # Đóng gói tarball release + .deb + SHA256SUMS.txt
-├── .github/workflows/
-│   ├── ci.yml                      # Kiểm thử tự động (syntax + 27 unit test + đóng gói thử)
-│   └── release.yml                 # Tự động build & đăng gói Release lên GitHub khi gắn tag v*
+├── .github/
+│   ├── ISSUE_TEMPLATE/             # Mẫu báo lỗi (Bug Report) & đề xuất tính năng cho người dùng
+│   └── workflows/
+│       ├── ci.yml                  # Kiểm thử tự động (syntax + unit test + đóng gói thử)
+│       └── release.yml             # Tự động build & đăng Release (.deb/.tar.gz) + GHCR Package khi gắn tag v*
 ├── app/
 │   ├── server.py                   # HTTP đa luồng, RBAC, HTTP 206 streaming, Online Presence
 │   ├── library_indexer.py          # Lập chỉ mục SQLite WAL theo UUID + tìm kiếm tiếng Việt không dấu
@@ -317,13 +351,14 @@ T550Stream/
 ├── scripts/
 │   ├── lemina-audio-ctl.py         # Controller quản lý /etc/mpd.conf, ALSA, ZRAM & Turn Off (root oneshot)
 │   ├── lemina-usb-music.sh         # Script nhận & mount ổ USB/SSD kho nhạc chế độ chỉ đọc (ro)
+│   ├── docker-entrypoint.sh        # Entrypoint khởi động MPD + server.py trong Docker container
 │   ├── reset-password.sh           # Công cụ đặt lại mật khẩu Admin (cài thành t550stream-passwd)
 │   └── uninstall.sh                # Gỡ sạch systemd service & udev rules (cài thành t550stream-uninstall)
 └── tests/
     └── test_relax_ui.py            # Bộ kiểm thử bảo mật, phân quyền, HTTP 206, tìm kiếm & parser
 ```
 
-### Danh sách hạng mục bảo mật & hiệu năng đã kiểm thử (`27/27` Unit Tests PASS)
+### Danh sách hạng mục bảo mật & hiệu năng đã kiểm thử (`28/28` Unit Tests PASS)
 1. **Bảo vệ kho nhạc Read-Only:** `lemina-usb-music.sh` bảo vệ phân vùng gốc (eMMC trên T550, NVMe/SATA trên N100 via `lsblk -no pkname`) và chỉ mount ổ nhạc ngoài với cờ `ro,noatime`.
 2. **Xác thực & Phân quyền RBAC:** Băm mật khẩu `PBKDF2-SHA256` (`200.000` vòng + salt), cookie phiên `HMAC-SHA256` (`HttpOnly`, `SameSite=Lax`), chống brute-force `HTTP 429`, kiểm tra CSRF `X-Lemina-Client`, chặn `HTTP 403` toàn bộ API điều khiển DAC/hệ thống/Turn Off đối với tài khoản Listener.
 3. **Chống lỗ hổng Web/SSRF/Traversal:** `safe_rel_path()` chặn path traversal và symlink thoát khỏi `music_root`; `validate_stream_url()` chặn dải IP loopback/LAN/metadata; frontend không dùng `innerHTML`/`outerHTML`/`document.write`.

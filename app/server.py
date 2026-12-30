@@ -4194,8 +4194,8 @@ def main() -> None:
     p.add_argument("--brand-name", default="")
     args = p.parse_args()
 
-    if args.host not in ("127.0.0.1", "::1", "localhost"):
-        raise SystemExit("BLOCKED: Refusing to bind outside loopback!")
+    if args.host not in ("127.0.0.1", "::1", "localhost") and not args.require_auth:
+        raise SystemExit("BLOCKED: Refusing to bind outside loopback without --require-auth!")
 
     app = RelaxApp(
         music_root=args.music_root,

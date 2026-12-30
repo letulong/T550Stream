@@ -1,0 +1,21 @@
+services:
+  t550stream:
+    image: ghcr.io/letulong/t550stream:latest
+    container_name: t550stream
+    restart: unless-stopped
+    ports:
+      - "4535:4535"
+    environment:
+      - T550_BRAND_NAME=T550Stream
+      - T550_ADMIN_USER=admin
+      - T550_ADMIN_PASS=DoiMatKhauNayNgay
+    devices:
+      - /dev/snd:/dev/snd
+    volumes:
+      - /path/to/your/music:/var/lib/mpd/music:ro
+      - t550_state:/var/lib/lemina-relax
+      - t550_cfg:/etc/lemina-relax
+
+volumes:
+  t550_state:
+  t550_cfg:

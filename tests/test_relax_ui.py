@@ -1380,6 +1380,20 @@ class TestRelaxV2SecurityAndMedia(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_cli_host_binding_requires_auth_for_lan(self):
+        with mock.patch("sys.argv", ["server.py", "--host", "0.0.0.0"]):
+            with self.assertRaises(SystemExit) as ctx:
+                server.main()
+            self.assertIn("BLOCKED", str(ctx.exception))
+
+        with mock.patch("sys.argv", ["server.py", "--host", "0.0.0.0", "--require-auth"]), \
+             mock.patch.object(server, "RelaxApp", return_value=mock.MagicMock()), \
+             mock.patch.object(server, "make_handler", return_value=mock.MagicMock()), \
+             mock.patch.object(server, "FastThreadingHTTPServer") as mock_srv:
+            server.main()
+            mock_srv.assert_called_once()
+            self.assertEqual(mock_srv.call_args[0][0][0], "0.0.0.0")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
