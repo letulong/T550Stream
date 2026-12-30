@@ -90,6 +90,15 @@ Nếu bạn đã quen dùng **Mini PC iGam3 Intel N100** (hoặc các dòng Mini
 - **Phân quyền 2 lớp + Gu nghe (Vibe) & Phòng nghe Online:** Admin toàn quyền dàn DAC và nút **Turn Off tắt máy nghỉ ngơi**; bạn bè chỉ duyệt nhạc và nghe trên thiết bị cá nhân, tự chọn *Gu nghe (Vibe)* và nhìn thấy *Ai đang online*.
 - **Kết nối nguồn Online (Chỉ Admin):** Hỗ trợ OAuth TIDAL, YouTube Music (tìm & phát công khai, tùy chọn cookie Liked), Spotify URL Lookup và Radio FLAC.
 
+### Hình Ảnh Giao Diện Thực Tế
+| Trang chủ & Hàng đợi DAC | Fullscreen Đang phát (Mờ theo màu bìa) |
+|---|---|
+| ![Trang chủ T550Stream](docs/screenshots/02-home-portal.png) | ![Đang phát Fullscreen](docs/screenshots/04-now-playing.png) |
+
+| Thư viện Album & Bìa đĩa | Engine UAPP & Phân quyền DAC | Màn hình Đăng nhập Wall Artwork |
+|---|---|---|
+| ![Thư viện Album](docs/screenshots/03-library-albums.png) | ![Engine UAPP](docs/screenshots/05-engine-uapp.png) | ![Login Wall](docs/screenshots/01-login-wall.png) |
+
 ---
 
 ## 3. Chuẩn bị đồ nghề trước khi bắt đầu
