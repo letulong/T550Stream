@@ -79,29 +79,40 @@ Nếu bạn đã quen dùng **Mini PC iGam3 Intel N100** (hoặc các dòng Mini
 
 ---
 
-## 2. Hệ thống này làm được những gì? (Tính năng của một Network Music Streamer thực thụ)
+## 2. Hệ thống này làm được những gì? (Tính năng đầy đủ của một Network Music Streamer)
 
-### A. Chức năng Streaming & Xuất âm thanh số (Pure Digital Transport)
-- **Phát độc lập trên Box, tắt điện thoại nhạc vẫn hát:** Khi chọn vùng phát **`DAC`**, trình duyệt trên điện thoại/máy tính chỉ đóng vai trò tay điều khiển từ xa (Remote Control). Bạn bấm `F5`, khóa màn hình hay tắt trình duyệt thì bộ phát **MPD Daemon** trên T550/N100 vẫn kéo nhạc ra dàn ổn định.
-- **Chọn ngõ ra & Tự nhận DAC (`ALSA Direct`):** Tự động dò tên USB DAC (`USB Audio Class 2`) hoặc ép xuất riêng cổng **USB DAC (`usb_only`)**, cổng **Quang Optical (`optical_spdif`)**; đọc trực tiếp thông số đang khóa trên phần cứng (`/proc/asound/.../hw_params`: `S16_LE`/`S24_LE`/`S32_LE`, `44.1 kHz` → `384 kHz`, `DSD`) và vẽ **Đường tín hiệu (Signal Path)** theo thời gian thực.
-- **Audio Engine tinh chỉnh sâu kiểu UAPP:**
-  - Chọn chế độ **`Bit-Perfect`** (tắt software mixer/EQ của MPD), **`MQA Passthrough`**, **`DSD Mode`** (`DoP`, `Native DSD`, `PCM`), hoặc **`Thesycon DSD Workaround`**.
-  - Hỗ trợ **Gapless Playback** (phát nối tiếp không ngắt quãng giữa các bài live/giao hưởng), **Crossfade** (`0/2/4/6s`), **SoXR Resampling (`very high`)** hoặc giới hạn trần tần số lấy mẫu (`96 kHz` cho cổng Optical cũ).
-  - Tinh chỉnh **Audio Buffer (`4 MB – 64 MB`)**, **ALSA Buffer/Period Time**, khóa **`CPU Governor (performance)`**, tắt **USB Autosuspend**, tắt Bluetooth để giảm nhiễu hệ thống.
-  *(Lưu ý theo [DISCLAIMER.md](DISCLAIMER.md): các tên gọi `Bit-Perfect`, `Hi-Res`, `MQA`, `DSD` là tên gọi chế độ cấu hình phần mềm, chưa đo kiểm bằng thiết bị đo phòng Lab.)*
-- **Quản lý Hàng đợi phát (Playing Queue) & Chuyển nguồn Online hợp nhất:**
-  - Phát nguyên **Thư mục**, **Album**, **Nghệ sĩ**, **Playlist**; hỗ trợ **Trộn bài (Shuffle)**, **Lặp lại (Repeat)**, kéo thả thứ tự và lưu Queue thành Playlist.
-  - Kết nối sẵn **Radio Paradise Lossless (`FLAC 16/44.1` — Main, Mellow, Rock, Global)**, **TIDAL (OAuth)**, **YouTube Music** (tìm kiếm/khám phá + tùy chọn cookie cá nhân), và **Spotify Link Lookup**.
-  - Bảng **Công tắc dịch vụ (On/Off Services)** cho Admin bật/tắt nhanh `MPD`, `HQPlayer NAA`, `AirPlay (Shairport-Sync)` hoặc `Roon Bridge` (nếu có cài thêm trên box) để tiết kiệm điện.
+### A. Chức năng Streamer & Xuất âm thanh số (Pure Digital Transport)
+- **Phát độc lập Headless trên Box (Remote Control):** Khi chọn vùng phát **`DAC`**, điện thoại hay máy tính chỉ đóng vai trò tay điều khiển từ xa. Bạn bấm `F5`, khóa màn hình hay tắt trình duyệt thì bộ phát **MPD Daemon** trên T550/N100 vẫn tiếp tục kéo nhạc ra dàn ổn định.
+- **Tự dò DAC, USB Topology & Chọn ngõ ra (`ALSA Direct`):** Tự động nhận diện USB DAC (`USB Audio Class 2`) hoặc cho phép ép xuất riêng cổng **USB DAC (`usb_only`)**, **Quang Optical SPDIF (`optical_spdif`)**; hiển thị trực tiếp **USB Topology** (đang cắm ổ nhạc / DAC ở cổng USB nào) và đọc thông số phần cứng thực tế từ `/proc/asound/.../hw_params` (`S16_LE`/`S24_LE`/`S32_LE`, `44.1 kHz` → `384 kHz`, `DSD`) để vẽ **Đường tín hiệu (Signal Path)** theo thời gian thực.
+- **Audio Engine tinh chỉnh sâu lấy cảm hứng từ UAPP (USB Audio Player Pro):**
+  - **Chế độ cấu hình phần mềm:** Bật/tắt **`Bit-Perfect`** (tắt mixer & EQ phần mềm của MPD), **`MQA Passthrough`**, **`DSD Mode`** (`DoP`, `Native DSD`, `PCM`), hoặc **`Thesycon DSD Workaround`**.
+  - **Phát liên tục & Chuyển mẫu:** Hỗ trợ **Gapless Playback** (phát nối tiếp không ngắt quãng giữa các track live/giao hưởng), **Crossfade** (`0/2/4/6s`), **ReplayGain**, **SoXR Resampling (`very high`)** hoặc giới hạn tần số lấy mẫu (`48 / 96 / 192 / 384 kHz` cho DAC/Optical đời cũ).
+  - **Tối ưu phần cứng & Độ ổn định:** Chỉnh **Audio Buffer (`4 MB – 64 MB`)**, **ALSA Buffer/Period Time**, khóa **`CPU Governor` (`performance`/`schedutil`)**, tắt **USB Autosuspend**, bật **IRQ Isolation**, tắt Bluetooth giảm nhiễu; hiển thị nhiệt độ CPU, RAM và dung lượng đĩa ngay trên giao diện.
+  *(Lưu ý theo [DISCLAIMER.md](DISCLAIMER.md): các tên gọi `Bit-Perfect`, `Hi-Res Audio`, `MQA`, `Native DSD`, `DoP` chỉ là tên gọi chế độ cấu hình phần mềm, chưa đo kiểm bằng thiết bị đo phòng Lab.)*
+- **Công tắc Bật/Tắt Dịch vụ Tiết kiệm điện:** Admin bật/tắt nhanh `MPD 6600`, `HQPlayer NAA`, `AirPlay (Shairport-Sync)` hoặc `Roon Bridge` (nếu có cài thêm trên box) ngay trên Web UI, kèm nút **`Turn Off hệ thống`** tắt máy an toàn.
 
-### B. Kho nhạc Local thông minh & Bảo vệ ổ đĩa
-- **Nghe kho nhạc từ ổ cứng/USB cắm trực tiếp (Chế độ Chỉ đọc `ro`):** Tự nhận và gắn mọi ổ đĩa cắm ngoài với cờ **`ro,noatime`** — rút cắm an toàn, không bao giờ xóa nhầm hay làm hỏng file nhạc. Hỗ trợ `FLAC`, `WAV`, `ALAC`, `MP3`, `DSD` (`.dsf`/`.dff`), tự động tách từng bài trong file album gộp **`.cue`** (tiếng Việt, tiếng Trung GB18030/Big5) và **`.iso` (SACD ScarletBook)**.
-- **Lập chỉ mục SQLite WAL theo UUID ổ đĩa & Tìm kiếm tiếng Việt (`⌘K`):** Cắm ổ cứng mới quét 1 lần, rút ra cắm lại chỉ mất vài giây; hỗ trợ gõ **có dấu hoặc không dấu** (`bang kieu` ↔ `bằng kiều`, `dem dong` ↔ `đêm đông`) ra ngay **Thư mục lồng sâu**, **Nghệ sĩ**, **Album** và **Bài hát**.
-- **Tự lấy ảnh Nghệ sĩ, Tiểu sử & Ảnh bìa miễn phí:** Tự tra cứu qua Deezer, Wikipedia (VI/EN), MusicBrainz và iTunes (không cần API key, lưu cache SQLite cục bộ, có công tắc Bật/Tắt cho Admin).
+### B. Kho nhạc Local, Đọc ID-Tag & Trình quản lý thông minh
+- **Gắn ổ đĩa Chỉ đọc (`ro,noatime`) bảo vệ kho nhạc:** Tự động phát hiện cắm/rút ổ USB/HDD/SSD (hỗ trợ `NTFS`, `exFAT`, `FAT32`, `ext4`, `APFS`/`HFS+` tùy nhân Linux), loại trừ tuyệt đối ổ OS hệ thống, rút cắm an toàn không bao giờ xóa nhầm hay hỏng nhạc.
+- **Giải mã & Tách bài tự động từ Album gộp (`.CUE` & `.ISO SACD`):** Hỗ trợ đầy đủ `FLAC`, `WAV`, `ALAC/M4A`, `MP3`, `DSD` (`.dsf`/`.dff`), tự động phân tách từng bài bên trong file **`.cue`** (hỗ trợ bảng mã tiếng Việt, tiếng Trung `GB18030`/`Big5`, UTF-8) và ảnh đĩa **`.iso` (SACD ScarletBook)** để phát & tua từng bài riêng lẻ.
+- **Lập chỉ mục SQLite WAL theo UUID ổ đĩa:** Quét sâu toàn bộ thư mục lồng nhau trong luồng nền (không khóa web khi mới cắm ổ); nhớ chỉ mục theo UUID từng ổ cứng nên rút ra cắm lại chỉ mất ~2–5 giây.
+- **Duyệt Thư mục & Thư viện chuẩn Audiophile:**
+  - **Thư mục (Folders):** Lưới thumbnail ghép 4 ảnh bìa (**Folder Mosaic**), xem gộp toàn bộ bài trong thư mục con (`Xem tất cả bài con`), lọc nhanh theo định dạng (`Hi-Res/MQA/DSD`, `Lossless`, `FLAC`, `WAV`, `M4A/ALAC`, `DSD`, `MP3`), bấm xem chi tiết **ID-Tag & kỹ thuật từng bài** (Codec, Sample Rate, Bit Depth, Composer, Label...).
+  - **Thư viện (Library):** Duyệt theo **Album**, **Nghệ sĩ** (kèm ảnh tròn + tiểu sử), **Playlist** (tạo/lưu trực tiếp từ Hàng đợi), và **Thể loại (Genres)**.
+- **Tìm kiếm tiếng Việt thông minh (`⌘K`):** Gõ **có dấu hoặc không dấu** (`bang kieu` ↔ `bằng kiều`, `dem dong` ↔ `đêm đông`) đều tìm ra **Thư mục**, **Nghệ sĩ**, **Album** và **Bài hát** ngay lập tức.
+- **Tự lấy Ảnh bìa, Ảnh Nghệ sĩ & Tiểu sử miễn phí:** Tự trích xuất ảnh bìa nhúng trong file (`ID3 APIC`, `FLAC PICTURE`, `MP4 covr`) + `cover.jpg` với **LRU Cache `96 MiB`**; tự động bổ sung chân dung nghệ sĩ, quốc gia, tiểu sử & ảnh album qua **Deezer, Wikipedia (VI/EN), MusicBrainz & iTunes** (lưu cache cục bộ, có nút Bật/Tắt cho Admin).
 
-### C. Nghe đa thiết bị & Chia sẻ nhóm bạn (~10 người)
-- **Hai vùng phát tách biệt (`DAC` vs `Thiết bị này`):** Admin điều khiển dàn loa lớn qua `DAC`; bạn bè mặc định nghe trên **`Thiết bị này`** (loa điện thoại, tai nghe Bluetooth, DAC di động) qua chuẩn **`HTTP 206 Partial Content`** (mượt trên cả iPhone Safari), bấm `F5` tự nhớ vị trí bài đang nghe dở.
-- **Phân quyền 2 lớp, Gu nghe (Vibe), Ai đang Online & Turn Off:** Admin toàn quyền dàn máy và nút **Turn Off tắt máy nghỉ ngơi**; tài khoản Listener tự chọn *Gu nghe (Vibe)* và giao lưu qua danh sách *Ai đang online*.
+### C. Kết nối Nguồn Nhạc Online & Hàng đợi phát (Playing Queue)
+- **Hàng đợi phát (Playing Queue) chuẩn quốc tế:** Phát trọn **Thư mục**, **Album**, **Nghệ sĩ**, hoặc **Playlist**; hỗ trợ **Trộn bài (Shuffle)**, **Lặp lại (Repeat All/One)**, kéo đổi thứ tự bài, chèn bài phát kế tiếp và lưu nhanh Queue thành Playlist.
+- **Streaming & Link hợp nhất (Chỉ Admin):**
+  - **Radio FLAC Lossless:** Nghe sẵn các kênh **Radio Paradise (`FLAC 16-bit / 44.1 kHz`)**: Main Mix, Mellow Mix, Rock Mix, Global Chill.
+  - **TIDAL (OAuth):** Đăng nhập thiết bị hợp pháp để duyệt Yêu thích / Playlist & phát trực tiếp qua DAC.
+  - **YouTube Music:** Tìm kiếm, khám phá (Discover), import Playlist từ URL và tùy chọn cookie cá nhân lấy danh sách Liked.
+  - **Spotify Link Lookup:** Dán link bài hát/playlist Spotify để tự động đối chiếu tìm bản phát tương ứng.
+
+### D. Giao diện Studio Hi-Fi, Nghe Đa Thiết Bị & Phân quyền (~10 người)
+- **Hai vùng phát tách biệt (`DAC` vs `Thiết bị này`):** Admin điều khiển dàn loa lớn qua **`DAC`**; bạn bè mặc định dùng **`Thiết bị này`** (nghe trực tiếp trên loa điện thoại, tai nghe Bluetooth hoặc USB DAC di động) hỗ trợ chuẩn **`HTTP 206 Partial Content`** (tua mượt cả trên iPhone Safari) và tự nhớ bài/giây đang nghe khi bấm `F5`.
+- **Fullscreen Đang phát (Now Playing) & Giao diện Dịu tối:** Nền mờ động trích xuất màu sắc từ chính ảnh bìa Album đang hát, nhãn chất lượng (`Hi-Res Audio`, `DSD`, `FLAC 16/44.1`), thanh tua seeker mượt mà, hỗ trợ **Dark Mode**, thanh điều hướng Mobile & **PWA** cài ra màn hình chính iPhone/Android như App gốc.
+- **Phân quyền 2 lớp, Gu nghe (Vibe) & Phòng nghe Online:** Admin quản lý tài khoản bạn bè (`~10` người nghe song song) và khóa chặt toàn bộ API phần cứng (`HTTP 403`) với Listener; mỗi thành viên tự chọn *Gu nghe (Vibe)* và nhìn thấy *Ai đang online* ngay tại Trang chủ.
 
 ### Hình Ảnh Giao Diện Thực Tế
 | Trang chủ & Hàng đợi DAC | Fullscreen Đang phát (Mờ theo màu bìa) |
