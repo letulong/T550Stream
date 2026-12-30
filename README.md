@@ -89,7 +89,17 @@ Nếu bạn đã quen dùng **Mini PC iGam3 Intel N100** (hoặc các dòng Mini
   - **Phát liên tục & Chuyển mẫu:** Hỗ trợ **Gapless Playback** (phát nối tiếp không ngắt quãng giữa các track live/giao hưởng), **Crossfade** (`0/2/4/6s`), **ReplayGain**, **SoXR Resampling (`very high`)** hoặc giới hạn tần số lấy mẫu (`48 / 96 / 192 / 384 kHz` cho DAC/Optical đời cũ).
   - **Tối ưu phần cứng & Độ ổn định:** Chỉnh **Audio Buffer (`4 MB – 64 MB`)**, **ALSA Buffer/Period Time**, khóa **`CPU Governor` (`performance`/`schedutil`)**, tắt **USB Autosuspend**, bật **IRQ Isolation**, tắt Bluetooth giảm nhiễu; hiển thị nhiệt độ CPU, RAM và dung lượng đĩa ngay trên giao diện.
   *(Lưu ý theo [DISCLAIMER.md](DISCLAIMER.md): các tên gọi `Bit-Perfect`, `Hi-Res Audio`, `MQA`, `Native DSD`, `DoP` chỉ là tên gọi chế độ cấu hình phần mềm, chưa đo kiểm bằng thiết bị đo phòng Lab.)*
-- **Công tắc Bật/Tắt Dịch vụ Tiết kiệm điện:** Admin bật/tắt nhanh `MPD 6600`, `HQPlayer NAA`, `AirPlay (Shairport-Sync)` hoặc `Roon Bridge` (nếu có cài thêm trên box) ngay trên Web UI, kèm nút **`Turn Off hệ thống`** tắt máy an toàn.
+- **Audio Endpoint Hub (AirPlay, HQPlayer NAA, Roon, Spotify Connect, DLNA, Squeezelite) & Điều phối DAC:**
+  Quản lý trạng thái, khởi động lại, bật/tắt độc lập tối đa **8 Endpoint âm thanh mạng** (khi được cài trên box) ngay trên Web UI mà không cần đụng vào dòng lệnh:
+  - **MPD (`6600`):** Bộ phát kho nhạc nội bộ & hàng đợi Streaming trung tâm.
+  - **HQPlayer NAA (`networkaudiod`):** Biến T550/N100 thành đầu nhận Network Audio Adapter (NAA) chuyên biệt cho phần mềm HQPlayer trên PC.
+  - **AirPlay (`shairport-sync`):** Bắn nhạc trực tiếp từ iPhone / iPad / MacBook lên dàn âm thanh qua mạng Wi-Fi.
+  - **Roon Bridge (`roonbridge`):** Điểm phát RAAT Endpoint cho người dùng hệ sinh thái Roon.
+  - **Spotify Connect (`librespot`):** Chọn loa T550/N100 trực tiếp ngay trong ứng dụng Spotify trên điện thoại.
+  - **DLNA / UPnP (`gmediarender`):** Nhận luồng nhạc từ BubbleUPnP, mconnect, Audirvana...
+  - **Squeezelite:** Kết nối với máy chủ Lyrion / Logitech Media Server (LMS).
+  - **Wi-Fi Captive Portal (`lemina-wifi-portal`):** Điểm phát Wi-Fi cấu hình dự phòng khi mất mạng LAN.
+  - **Tính năng `Claim DAC`, `Eco Standby` & `Turn Off`:** Hiển thị chính xác tiến trình nào đang giữ DAC (`ALSA Owner`), bấm **Claim** để nhường quyền xuất DAC sạch sẽ tránh lỗi `Device busy`, bấm **Eco Standby** tắt toàn bộ endpoint phụ không dùng để giảm nhiễu/tiết kiệm điện, hoặc **Turn Off hệ thống** tắt nguồn box an toàn.
 
 ### B. Kho nhạc Local, Đọc ID-Tag & Trình quản lý thông minh
 - **Gắn ổ đĩa Chỉ đọc (`ro,noatime`) bảo vệ kho nhạc:** Tự động phát hiện cắm/rút ổ USB/HDD/SSD (hỗ trợ `NTFS`, `exFAT`, `FAT32`, `ext4`, `APFS`/`HFS+` tùy nhân Linux), loại trừ tuyệt đối ổ OS hệ thống, rút cắm an toàn không bao giờ xóa nhầm hay hỏng nhạc.
@@ -101,13 +111,14 @@ Nếu bạn đã quen dùng **Mini PC iGam3 Intel N100** (hoặc các dòng Mini
 - **Tìm kiếm tiếng Việt thông minh (`⌘K`):** Gõ **có dấu hoặc không dấu** (`bang kieu` ↔ `bằng kiều`, `dem dong` ↔ `đêm đông`) đều tìm ra **Thư mục**, **Nghệ sĩ**, **Album** và **Bài hát** ngay lập tức.
 - **Tự lấy Ảnh bìa, Ảnh Nghệ sĩ & Tiểu sử miễn phí:** Tự trích xuất ảnh bìa nhúng trong file (`ID3 APIC`, `FLAC PICTURE`, `MP4 covr`) + `cover.jpg` với **LRU Cache `96 MiB`**; tự động bổ sung chân dung nghệ sĩ, quốc gia, tiểu sử & ảnh album qua **Deezer, Wikipedia (VI/EN), MusicBrainz & iTunes** (lưu cache cục bộ, có nút Bật/Tắt cho Admin).
 
-### C. Kết nối Nguồn Nhạc Online & Hàng đợi phát (Playing Queue)
-- **Hàng đợi phát (Playing Queue) chuẩn quốc tế:** Phát trọn **Thư mục**, **Album**, **Nghệ sĩ**, hoặc **Playlist**; hỗ trợ **Trộn bài (Shuffle)**, **Lặp lại (Repeat All/One)**, kéo đổi thứ tự bài, chèn bài phát kế tiếp và lưu nhanh Queue thành Playlist.
-- **Streaming & Link hợp nhất (Chỉ Admin):**
-  - **Radio FLAC Lossless:** Nghe sẵn các kênh **Radio Paradise (`FLAC 16-bit / 44.1 kHz`)**: Main Mix, Mellow Mix, Rock Mix, Global Chill.
-  - **TIDAL (OAuth):** Đăng nhập thiết bị hợp pháp để duyệt Yêu thích / Playlist & phát trực tiếp qua DAC.
-  - **YouTube Music:** Tìm kiếm, khám phá (Discover), import Playlist từ URL và tùy chọn cookie cá nhân lấy danh sách Liked.
-  - **Spotify Link Lookup:** Dán link bài hát/playlist Spotify để tự động đối chiếu tìm bản phát tương ứng.
+### C. Kết nối Nền tảng Nhạc Online Hợp Nhất & Hàng đợi phát (Playing Queue)
+- **Hàng đợi phát (Playing Queue) chuẩn quốc tế:** Phát trọn **Thư mục**, **Album**, **Nghệ sĩ**, **Playlist** hoặc danh sách Stream; hỗ trợ **Trộn bài (Shuffle)**, **Lặp lại (Repeat All/One)**, kéo đổi thứ tự bài, chèn bài phát kế tiếp và lưu nhanh Queue thành Playlist.
+- **Gom nguồn Streaming đa nền tảng (Chỉ Admin):**
+  - **TIDAL (OAuth Device Login):** Đăng nhập chính chủ qua mã xác thực thiết bị ngay trên web (không cần nhập mật khẩu trực tiếp vào server), đồng bộ **TIDAL Yêu thích** & **TIDAL Playlist**, hiển thị rõ nhãn chất lượng nguồn (`FLAC 16/44.1`, `HI-RES FLAC`) và đẩy phát qua DAC.
+  - **YouTube Music (`ytmusicapi` + `yt-dlp`):** Tìm kiếm/khám phá công khai không cần tài khoản; dán URL Playlist bất kỳ để nạp cả danh sách; hoặc tùy chọn nạp cookie trình duyệt mở khóa **YT Music Liked** & **YT Music Playlist** cá nhân.
+  - **Spotify Link Lookup:** Dán link bài hát hoặc Playlist Spotify để tự động phân tích tên bài/nghệ sĩ và đối chiếu nguồn phát tương ứng.
+  - **Radio Paradise FLAC (`Main`, `Mellow`, `Rock`, `Global`):** 4 kênh radio lossless `FLAC 16-bit / 44.1 kHz` nghe miễn phí 24/7.
+  - **Tìm chung & Phát tất cả danh sách (`play-batch`):** Tìm kiếm hợp nhất xuyên suốt các nền tảng và nạp cả playlist trực tuyến vào Hàng đợi phát chỉ bằng 1 nút bấm.
 
 ### D. Giao diện Studio Hi-Fi, Nghe Đa Thiết Bị & Phân quyền (~10 người)
 - **Hai vùng phát tách biệt (`DAC` vs `Thiết bị này`):** Admin điều khiển dàn loa lớn qua **`DAC`**; bạn bè mặc định dùng **`Thiết bị này`** (nghe trực tiếp trên loa điện thoại, tai nghe Bluetooth hoặc USB DAC di động) hỗ trợ chuẩn **`HTTP 206 Partial Content`** (tua mượt cả trên iPhone Safari) và tự nhớ bài/giây đang nghe khi bấm `F5`.
