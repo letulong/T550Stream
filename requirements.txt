@@ -1,0 +1,6 @@
+# T550Stream Python Runtime Dependencies
+# Installed automatically inside /opt/lemina-relax/venv by install.sh
+mutagen>=1.47.0
+ytmusicapi>=1.8.0
+yt-dlp>=2024.10.0
+tidalapi>=0.7.10

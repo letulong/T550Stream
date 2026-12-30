@@ -1,0 +1,98 @@
+name: Build & Publish Release Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag (e.g. v1.0.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run verification tests before packaging
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install mutagen
+          bash -n install.sh bootstrap.sh scripts/*.sh packaging/*.sh
+          python3 -m py_compile app/*.py scripts/*.py tests/*.py
+          node -c app/static/app.js
+          python3 -m unittest discover -s tests -v
+
+      - name: Build .deb & .tar.gz release artifacts
+        run: |
+          bash packaging/build-release.sh
+          dpkg-deb --info dist/t550stream_*_all.deb
+          dpkg-deb --contents dist/t550stream_*_all.deb | head -n 40
+          cat dist/SHA256SUMS.txt
+
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          VER="$(tr -d ' \t\r\n' < VERSION)"
+          TAG="${GITHUB_REF_NAME:-}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag_name }}"
+            [ -z "$TAG" ] && TAG="v${VER}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "T550Stream ${{ steps.meta.outputs.tag }} (FPT T550 ARM64 & Intel N100 x86_64)"
+          draft: false
+          prerelease: false
+          files: |
+            dist/T550Stream-v*.tar.gz
+            dist/T550Stream.tar.gz
+            dist/t550stream_*_all.deb
+            dist/SHA256SUMS.txt
+          body: |
+            ## T550Stream ${{ steps.meta.outputs.tag }} — Bộ cài đóng gói sẵn cho FPT Play Box T550 & iGam3 Intel N100
+
+            > ⚠️ **Lưu ý quan trọng ([DISCLAIMER.md](https://github.com/letulong/T550Stream/blob/main/DISCLAIMER.md)):**
+            > Các tên gọi hiển thị như `Bit-Perfect`, `Hi-Res Audio`, `MQA Passthrough`, `Native DSD`, `DoP`, `Ultra Low Jitter` **chỉ là tên gọi chế độ cấu hình phần mềm**, chưa được đo kiểm chứng thực tế bằng thiết bị đo phòng Lab.
+
+            ### 3 cách cài đặt nhanh (Chọn 1 cách)
+
+            1. **Cài 1 dòng lệnh (Khuyên dùng cho người mới):**
+               ```bash
+               curl -fsSL https://raw.githubusercontent.com/letulong/T550Stream/main/bootstrap.sh | sudo bash
+               ```
+            2. **Cài trực tiếp bằng file `.deb` đính kèm bên dưới (hỗ trợ cả ARM64 T550 & x86_64 N100):**
+               ```bash
+               wget https://github.com/letulong/T550Stream/releases/latest/download/t550stream_latest_all.deb
+               sudo apt-get update && sudo apt-get install -y ./t550stream_latest_all.deb
+               sudo t550stream-passwd admin MatKhauCuaBan
+               ```
+            3. **Tải gói nén `.tar.gz`:**
+               ```bash
+               wget https://github.com/letulong/T550Stream/releases/latest/download/T550Stream.tar.gz
+               tar -xzf T550Stream.tar.gz && cd T550Stream-v*
+               sudo bash install.sh
+               ```

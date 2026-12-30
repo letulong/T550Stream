@@ -29,3 +29,9 @@ Thumbs.db
 .idea/
 .vscode/
 backups/
+
+# Build & release packages (published via GitHub Releases)
+dist/
+build/
+*.deb
+*.tar.gz

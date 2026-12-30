@@ -26,6 +26,7 @@ HTTP_PORT="4535"
 ENABLE_ZRAM="auto"
 ENABLE_USB_AUTOMOUNT="yes"
 NON_INTERACTIVE=0
+KEEP_EXISTING_ADMIN=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -37,6 +38,7 @@ while [ $# -gt 0 ]; do
     --no-zram) ENABLE_ZRAM="no"; shift ;;
     --no-usb-automount) ENABLE_USB_AUTOMOUNT="no"; shift ;;
     --non-interactive) NON_INTERACTIVE=1; shift ;;
+    --keep-existing-admin) KEEP_EXISTING_ADMIN=1; shift ;;
     -h|--help)
       cat << 'USAGE'
 Usage: sudo bash install.sh [options]
@@ -48,6 +50,7 @@ Usage: sudo bash install.sh [options]
   --no-zram               Skip ZRAM swap setup
   --no-usb-automount      Skip udev read-only USB storage auto-mount rules
   --non-interactive       Use defaults/flags without prompts
+  --keep-existing-admin   Preserve existing admin accounts in /etc/lemina-relax/users.json
 USAGE
       exit 0
       ;;
@@ -126,10 +129,16 @@ rm -rf "${APP_DIR}.new"
 mkdir -p "${APP_DIR}.new/static"
 install -m 755 "${REPO_DIR}/app/"*.py "${APP_DIR}.new/"
 install -m 644 "${REPO_DIR}/app/static/"* "${APP_DIR}.new/static/"
+[ -f "${REPO_DIR}/requirements.txt" ] && install -m 644 "${REPO_DIR}/requirements.txt" "${APP_DIR}.new/requirements.txt"
+[ -f "${REPO_DIR}/VERSION" ] && install -m 644 "${REPO_DIR}/VERSION" "${APP_DIR}.new/VERSION"
 
 python3 -m venv "${APP_DIR}.new/venv"
 "${APP_DIR}.new/venv/bin/pip" install --quiet --upgrade pip
-"${APP_DIR}.new/venv/bin/pip" install --quiet mutagen ytmusicapi yt-dlp tidalapi || true
+if [ -f "${REPO_DIR}/requirements.txt" ]; then
+  "${APP_DIR}.new/venv/bin/pip" install --quiet -r "${REPO_DIR}/requirements.txt" || true
+else
+  "${APP_DIR}.new/venv/bin/pip" install --quiet mutagen ytmusicapi yt-dlp tidalapi || true
+fi
 
 chown -R root:root "${APP_DIR}.new"
 chmod -R a+rX "${APP_DIR}.new"
@@ -138,9 +147,11 @@ rm -rf "${APP_DIR}.old"
 mv "${APP_DIR}.new" "$APP_DIR"
 rm -rf "${APP_DIR}.old"
 
-echo "[4/7] Cai dat Audio Controller & USB Read-Only Mounter..."
+echo "[4/7] Cai dat Audio Controller, USB Read-Only Mounter & CLI..."
 install -m 755 "${REPO_DIR}/scripts/lemina-audio-ctl.py" /usr/local/bin/lemina-audio-ctl.py
 install -m 755 "${REPO_DIR}/scripts/lemina-usb-music.sh" /usr/local/bin/lemina-usb-music.sh
+install -m 755 "${REPO_DIR}/scripts/reset-password.sh" /usr/local/bin/t550stream-passwd
+install -m 755 "${REPO_DIR}/scripts/uninstall.sh" /usr/local/bin/t550stream-uninstall
 /usr/local/bin/lemina-audio-ctl.py --apply || true
 
 if [ "$ENABLE_USB_AUTOMOUNT" = "yes" ]; then
@@ -152,8 +163,18 @@ UDEV
   udevadm control --reload-rules || true
 fi
 
-echo "[5/7] Tao tai khoan Admin (${ADMIN_USER})..."
-T550_ADMIN_USER="$ADMIN_USER" T550_ADMIN_PASS="$ADMIN_PASS" python3 - << 'PY'
+echo "[5/7] Thiet lap tai khoan Admin (${ADMIN_USER})..."
+SKIP_ADMIN_CREATE=0
+if [ "$KEEP_EXISTING_ADMIN" -eq 1 ] && [ -f "${CFG_DIR}/users.json" ]; then
+  if python3 -c 'import json; d=json.load(open("/etc/lemina-relax/users.json")); exit(0 if isinstance(d, dict) and any(isinstance(v, dict) and v.get("is_admin") for v in d.values()) else 1)' 2>/dev/null; then
+    SKIP_ADMIN_CREATE=1
+    GENERATED_PASS=2
+    echo "  Giu nguyen danh sach tai khoan Admin hien co trong ${CFG_DIR}/users.json."
+  fi
+fi
+
+if [ "$SKIP_ADMIN_CREATE" -eq 0 ]; then
+  T550_ADMIN_USER="$ADMIN_USER" T550_ADMIN_PASS="$ADMIN_PASS" python3 - << 'PY'
 import json, os, sys
 sys.path.insert(0, "/opt/lemina-relax")
 import server
@@ -177,6 +198,7 @@ with open(tmp, "w", encoding="utf-8") as fh:
 os.chmod(tmp, 0o640)
 os.replace(tmp, uf)
 PY
+fi
 chown root:lemina-relax "${CFG_DIR}/users.json"
 chmod 640 "${CFG_DIR}/users.json"
 
@@ -333,6 +355,8 @@ echo "  Truy cap Web UI : http://${LAN_IP:-127.0.0.1}:${HTTP_PORT}/"
 echo "  Tai khoan Admin : ${ADMIN_USER}"
 if [ "$GENERATED_PASS" -eq 1 ]; then
   echo "  Mat khau Admin  : ${ADMIN_PASS}"
+elif [ "$GENERATED_PASS" -eq 2 ]; then
+  echo "  Mat khau Admin  : (giu nguyen mat khau cu — doi bang: sudo t550stream-passwd admin MatKhauMoi)"
 else
   echo "  Mat khau Admin  : (theo mat khau ban da nhap)"
 fi

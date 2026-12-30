@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python test/runtime helpers
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install mutagen
+
+      - name: Validate shell, Python, JS syntax & packaging scripts
+        run: |
+          bash -n install.sh bootstrap.sh scripts/*.sh packaging/*.sh
+          python3 -m py_compile app/*.py scripts/*.py tests/*.py
+          node -c app/static/app.js
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build release packages (smoke check)
+        run: |
+          bash packaging/build-release.sh
+          dpkg-deb --info dist/t550stream_*_all.deb
+          tar -tzf dist/T550Stream.tar.gz | head -n 30
