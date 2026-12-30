@@ -71,7 +71,7 @@ Biến chiếc **FPT Play Box T550** (ARM64) hoặc **Mini PC iGam3 Intel N100**
      ```bash
      hostname -I
      ```
-     Số hiện ra đầu tiên (ví dụ `192.168.1.50` hoặc `192.168.50.37`) chính là **IP của box**.
+     Số hiện ra đầu tiên (ví dụ `192.168.1.50`) chính là **IP của box**.
    - Nếu không có màn hình: mở trang quản trị Router Wi-Fi nhà bạn (hoặc tải app **Fing** trên điện thoại cùng Wi-Fi) để xem IP của thiết bị tên `debian`, `armbian` hoặc `ubuntu`.
 4. **Kết nối từ xa từ máy tính khác cùng Wi-Fi:**
    - **Trên Windows 10/11:** bấm nút Start → gõ `PowerShell` → mở **Windows PowerShell**.
