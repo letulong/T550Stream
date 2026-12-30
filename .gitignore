@@ -1,0 +1,31 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local secrets, runtime state, and user databases (NEVER commit!)
+users.json
+*.secret
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+.env
+*.token
+tidal-session.json
+ytm-headers.json
+stream-meta.json
+audio-settings.json
+live-runtime.json
+user-prefs.json
+metadata-settings.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+backups/

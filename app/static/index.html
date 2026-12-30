@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBFBFC" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RELAX Audio" />
+  <title>RELAX • Pure Digital Audio</title>
+  <meta name="description" content="99.1% Pure Bit-Perfect Digital Transport — Kho nhạc nội bộ Lossless/DSD, Streaming Hi-Res &amp; DAC Direct." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="T550Stream • Pure Digital Audio" />
+  <meta property="og:title" content="T550Stream — Network Audio Transport &amp; Library" />
+  <meta property="og:description" content="Lossless DSD, Hi-Res FLAC, CUE/ISO splitter &amp; Multi-User Audio Portal for FPT Play Box T550 &amp; Intel N100." />
+  <meta property="og:image" content="/og-share.jpg?v=3.28" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="T550Stream Audiophile Listening Room" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="T550Stream — Network Audio Transport &amp; Library" />
+  <meta name="twitter:description" content="Lossless DSD, Hi-Res FLAC, CUE/ISO splitter &amp; Multi-User Audio Portal for FPT Play Box T550 &amp; Intel N100." />
+  <meta name="twitter:image" content="/og-share.jpg?v=3.28" />
+  <link rel="manifest" href="/manifest.webmanifest?v=3.28" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3.28" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3.28" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/app.css?v=3.28" />
+</head>
+<body>
+  <!-- Auth Gate -->
+  <div class="auth-gate" id="auth-gate" hidden>
+    <div class="auth-wall-bg" aria-hidden="true"></div>
+    <div class="auth-wall-scrim" aria-hidden="true"></div>
+    <div class="auth-card auth-gatefold">
+      <!-- Left Art Wing: Crisp Unblurred Real Album Gallery Frame (Desktop/Tablet) -->
+      <div class="auth-art-pane" aria-hidden="true">
+        <div class="auth-art-photo"></div>
+        <div class="auth-art-vignette"></div>
+        <div class="auth-art-caption">
+          <div class="auth-art-serif">Listening Room</div>
+          <div class="auth-art-specs mono">BIT-PERFECT • MQA CORE • DSD512</div>
+        </div>
+      </div>
+
+      <!-- Right Form Wing -->
+      <div class="auth-form-pane">
+        <div class="auth-brand">
+          <div class="brand-badge brand-badge-vinyl">
+            <svg class="brand-svg" viewBox="0 0 120 96" aria-hidden="true">
+              <path class="fill-icon" d="M36 8 H98 C107 8 112 13 112 22 V66 C112 79 101 88 86 88 H78 C71 88 67 84 67 79 C67 73 74 69 83 68 C91 65 97 56 97 45 C97 30 86 19 71 19 C56 19 45 30 45 45 C45 54 49 62 56 67 L44 62 V71 C44 82 32 88 18 88 H12 C6 88 3 84 4 79 C6 72 15 66 20 57 C24 49 25 36 25 22 C25 13 29 8 36 8 Z" />
+              <circle class="brand-groove-cut" cx="71" cy="45" r="24" />
+              <path class="brand-arc" d="M54 33 A21 21 0 0 1 88 33 M57.5 36.5 A16.5 16.5 0 0 1 84.5 36.5 M61 40 A12 12 0 0 1 81 40 M54 57 A21 21 0 0 0 88 57 M57.5 53.5 A16.5 16.5 0 0 0 84.5 53.5 M61 50 A12 12 0 0 0 81 50" />
+              <circle class="fill-icon" cx="71" cy="45" r="6" />
+            </svg>
+          </div>
+          <div>
+            <div class="auth-title" id="auth-title">RELAX</div>
+            <div class="auth-sub">Bit-Perfect Digital Transport</div>
+          </div>
+        </div>
+
+        <h1 class="auth-heading">Đăng nhập Transport</h1>
+        <p class="auth-desc" id="auth-desc">Kho nhạc nội bộ, Streaming và ngõ xuất Bit-Perfect DAC.</p>
+
+        <form id="login-form" class="auth-form" autocomplete="on">
+          <label class="field">
+            <span>Tên đăng nhập</span>
+            <input id="login-user" name="username" type="text" required autocomplete="username" placeholder="Nhập tài khoản" />
+          </label>
+          <label class="field">
+            <span>Mật khẩu</span>
+            <input id="login-pass" name="password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu" />
+          </label>
+          <div class="auth-error" id="login-error" role="alert" hidden></div>
+          <button class="btn btn-primary btn-block" id="login-submit" type="submit">Đăng nhập</button>
+        </form>
+
+        <div class="auth-foot">
+          <button class="link-quiet" id="auth-theme-toggle" type="button">Nền Sáng / Tối</button>
+          <a class="link-quiet" href="/app/" rel="noopener">Thư viện Navidrome</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile / Tablet Hamburger Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" hidden>
+    <div class="drawer-head">
+      <div class="rail-brand drawer-brand">
+        <div class="brand-badge brand-badge-sm brand-badge-vinyl">
+          <svg class="brand-svg" viewBox="0 0 120 96" aria-hidden="true">
+            <path class="fill-icon" d="M36 8 H98 C107 8 112 13 112 22 V66 C112 79 101 88 86 88 H78 C71 88 67 84 67 79 C67 73 74 69 83 68 C91 65 97 56 97 45 C97 30 86 19 71 19 C56 19 45 30 45 45 C45 54 49 62 56 67 L44 62 V71 C44 82 32 88 18 88 H12 C6 88 3 84 4 79 C6 72 15 66 20 57 C24 49 25 36 25 22 C25 13 29 8 36 8 Z" />
+            <circle class="brand-groove-cut" cx="71" cy="45" r="24" />
+            <path class="brand-arc" d="M54 33 A21 21 0 0 1 88 33 M57.5 36.5 A16.5 16.5 0 0 1 84.5 36.5 M61 40 A12 12 0 0 1 81 40 M54 57 A21 21 0 0 0 88 57 M57.5 53.5 A16.5 16.5 0 0 0 84.5 53.5 M61 50 A12 12 0 0 0 81 50" />
+            <circle class="fill-icon" cx="71" cy="45" r="6" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name" id="drawer-brand-name">RELAX</div>
+          <div class="brand-tag" id="drawer-brand-tag">BIT-PERFECT</div>
+        </div>
+      </div>
+      <button class="circle-icon-btn" id="drawer-close-btn" type="button" aria-label="Đóng menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Danh mục chính">
+      <button class="drawer-nav-item active" data-view="home" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Trang chủ</span>
+      </button>
+      <button class="drawer-nav-item" data-view="folders" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2 2 0 0 1 5 4.5h4.5l2 2H19a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Thư mục</span>
+      </button>
+      <button class="drawer-nav-item" data-view="library" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <span>Thư viện</span>
+      </button>
+      <button class="drawer-nav-item" data-view="streaming" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle class="fill-icon" cx="12" cy="20" r="1.4"/></svg>
+        <span>Streaming &amp; Link</span>
+      </button>
+      <button class="drawer-nav-item" data-view="search" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Tìm kiếm</span>
+      </button>
+      <button class="drawer-nav-item admin-only" data-view="system" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+        <span>Engine UAPP</span>
+      </button>
+    </nav>
+
+    <div class="rail-section-label">Nguồn lưu trữ</div>
+    <div class="drawer-folders" id="drawer-folders"></div>
+
+    <div class="drawer-foot">
+      <button class="rail-util admin-only" id="drawer-signal-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>
+        <span>Signal Path &amp; Queue</span>
+      </button>
+      <button class="rail-util admin-only" id="drawer-rescan-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span>Rescan Library</span>
+      </button>
+      <button class="rail-util" id="drawer-theme-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span id="drawer-theme-label">Giao diện tối</span>
+      </button>
+      <a class="rail-util" href="/app/" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Thư viện Navidrome</span>
+      </a>
+      <button class="rail-util" id="drawer-logout-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        <span id="drawer-logout-label">Đăng xuất</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="app-shell" id="app-shell" hidden>
+    <!-- Column 1: Left Navigation Rail (Desktop) -->
+    <aside class="rail" id="rail">
+      <div class="rail-brand">
+        <div class="brand-badge brand-badge-sm brand-badge-vinyl">
+          <svg class="brand-svg" viewBox="0 0 120 96" aria-hidden="true">
+            <path class="fill-icon" d="M36 8 H98 C107 8 112 13 112 22 V66 C112 79 101 88 86 88 H78 C71 88 67 84 67 79 C67 73 74 69 83 68 C91 65 97 56 97 45 C97 30 86 19 71 19 C56 19 45 30 45 45 C45 54 49 62 56 67 L44 62 V71 C44 82 32 88 18 88 H12 C6 88 3 84 4 79 C6 72 15 66 20 57 C24 49 25 36 25 22 C25 13 29 8 36 8 Z" />
+            <circle class="brand-groove-cut" cx="71" cy="45" r="24" />
+            <path class="brand-arc" d="M54 33 A21 21 0 0 1 88 33 M57.5 36.5 A16.5 16.5 0 0 1 84.5 36.5 M61 40 A12 12 0 0 1 81 40 M54 57 A21 21 0 0 0 88 57 M57.5 53.5 A16.5 16.5 0 0 0 84.5 53.5 M61 50 A12 12 0 0 0 81 50" />
+            <circle class="fill-icon" cx="71" cy="45" r="6" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name" id="rail-brand-name">RELAX</div>
+          <div class="brand-tag" id="rail-brand-tag">BIT-PERFECT</div>
+        </div>
+      </div>
+
+      <button class="cmd-trigger" id="cmd-trigger" type="button" title="Tìm kiếm nhanh (Cmd+K / Ctrl+K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Tìm nhanh...</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <nav class="nav" aria-label="Điều hướng thư viện">
+        <button class="nav-item active" data-view="home" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Trang chủ</span>
+        </button>
+        <button class="nav-item" data-view="folders" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2 2 0 0 1 5 4.5h4.5l2 2H19a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Thư mục</span>
+        </button>
+        <button class="nav-item" data-view="library" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>Thư viện</span>
+        </button>
+        <button class="nav-item" data-view="streaming" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle class="fill-icon" cx="12" cy="20" r="1.4"/></svg>
+          <span>Streaming &amp; Link</span>
+        </button>
+        <button class="nav-item" data-view="search" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Tìm kiếm</span>
+        </button>
+        <button class="nav-item admin-only" data-view="system" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          <span>Engine UAPP</span>
+        </button>
+      </nav>
+
+      <div class="rail-section-label">Nguồn lưu trữ</div>
+      <div class="rail-folders" id="rail-folders" aria-label="Danh sách nguồn lưu trữ"></div>
+
+      <div class="rail-foot">
+        <button class="rail-util" id="theme-toggle" type="button">
+          <svg viewBox="0 0 24 24" id="theme-icon" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span id="theme-label">Giao diện tối</span>
+        </button>
+        <a class="rail-util" href="/app/" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Thư viện Navidrome</span>
+        </a>
+        <button class="rail-util rail-danger admin-only" id="rail-poweroff-btn" type="button" title="Tắt nguồn hệ thống để nghỉ ngơi (Chỉ Admin)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>
+          <span>Turn Off hệ thống</span>
+        </button>
+        <button class="rail-util" id="btn-logout" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span id="logout-label">Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Column 2: Center Stage -->
+    <main class="stage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="circle-icon-btn hamburger-btn" id="hamburger-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer" title="Menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="zone-switch" role="group" aria-label="Chọn vùng phát âm thanh">
+            <button class="zone-btn admin-only" id="zone-dac-btn" data-zone="dac" type="button" title="Phát trực tiếp trên Box/Dàn (F5 hoặc đóng trình duyệt vẫn hát liên tục)">
+              <span class="status-dot is-dac"></span>
+              <span id="zone-dac-label">DAC • Đang dò...</span>
+            </button>
+            <button class="zone-btn active" id="zone-local-btn" data-zone="local" type="button" title="Phát trên thiết bị này (loa máy, tai nghe hoặc USB DAC cắm vào máy bạn)">
+              <span class="status-dot is-local"></span>
+              <span>Thiết bị này</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="signal-pill admin-only" id="signal-pill-btn" type="button" title="Mở Signal Path">
+            <span class="status-dot" id="signal-pill-dot"></span>
+            <span id="signal-pill-text">Đang dò DAC...</span>
+          </button>
+          <button class="circle-icon-btn mobile-search-btn" id="topbar-search-btn" type="button" title="Tìm nhanh" aria-label="Tìm kiếm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button class="circle-icon-btn" id="inspector-toggle-btn" type="button" title="Ẩn / hiện Hàng đợi &amp; Tín hiệu" aria-label="Ẩn hoặc hiện bảng bên phải">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage-scroll" id="stage-scroll">
+        <!-- View 1: Home -->
+        <section class="view active" id="view-home">
+          <div class="home-header">
+            <div class="home-header-copy">
+              <h1 id="home-title">RELAX</h1>
+              <p class="lead home-lead" id="home-summary">Đang đọc thư viện &amp; trạng thái DAC...</p>
+            </div>
+          </div>
+
+          <!-- DAP Per-UUID Library Scan Progress Bar -->
+          <div class="scan-banner" id="dap-scan-banner" hidden>
+            <div class="scan-banner-head">
+              <strong id="dap-scan-title">Đang lập chỉ mục kho nhạc...</strong>
+              <span class="spec-chip mono" id="dap-scan-pct">0%</span>
+            </div>
+            <div class="scan-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="scan-fill" id="dap-scan-fill"></div>
+            </div>
+            <div class="pane-meta" id="dap-scan-detail">Đang lập chỉ mục nền — vẫn duyệt Thư mục &amp; phát nhạc bình thường.</div>
+          </div>
+
+          <!-- Live Now-Playing Hero Card -->
+          <div class="hero-card" id="home-hero-card">
+            <div class="hero-cover-wrap" id="home-hero-cover-btn" role="button" tabindex="0" aria-label="Mở màn hình Đang phát">
+              <img id="home-hero-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23F3F5F8'/%3E%3Ccircle cx='64' cy='64' r='34' fill='none' stroke='%231D4ED8' stroke-width='2.5'/%3E%3Ccircle cx='64' cy='64' r='12' fill='none' stroke='%2398A2B3' stroke-width='2'/%3E%3Ccircle cx='64' cy='64' r='4.5' fill='%231D4ED8'/%3E%3C/svg%3E" alt="Bìa nhạc hiện tại" />
+            </div>
+            <div class="hero-content">
+              <div class="hero-state-line">
+                <span class="status-dot" id="hero-dot"></span>
+                <span id="hero-kicker-text">Bit-Perfect Ready</span>
+              </div>
+              <div class="hero-title" id="home-hero-title">Chờ phát</div>
+              <div class="hero-sub" id="home-hero-sub">Chọn Folder, Album, Playlist hoặc nguồn Streaming</div>
+              <div class="hero-actions">
+                <div class="hero-meta-pills">
+                  <span class="badge-slot" id="home-hero-badges"></span>
+                  <span class="spec-chip mono" id="home-hero-fmt">—</span>
+                  <span class="spec-chip is-muted" id="home-hero-zone">—</span>
+                </div>
+                <button class="btn btn-primary btn-sm hero-play-btn" id="home-hero-toggle" type="button">
+                  <svg viewBox="0 0 24 24" id="home-hero-play-icon" aria-hidden="true"><path class="fill-icon" d="M8 5v14l11-7z"/></svg>
+                  <span id="home-hero-play-label">Phát</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listening Room Presence & Personal Vibe -->
+          <div class="vibe-room-card" id="vibe-room-card">
+            <div class="vibe-room-head">
+              <div class="vibe-picker-wrap">
+                <span class="vibe-label">Gu nghe của bạn</span>
+                <div class="vibe-chips" id="vibe-chips" role="group" aria-label="Chọn Vibe nghe nhạc">
+                  <button class="filter-pill vibe-chip" data-vibe="Chill Đêm" type="button">Chill Đêm</button>
+                  <button class="filter-pill vibe-chip" data-vibe="Acoustic &amp; Vocal" type="button">Acoustic / Vocal</button>
+                  <button class="filter-pill vibe-chip" data-vibe="Bolero &amp; Trữ tình" type="button">Bolero / Trữ tình</button>
+                  <button class="filter-pill vibe-chip" data-vibe="Jazz Audiophile" type="button">Jazz</button>
+                  <button class="filter-pill vibe-chip" data-vibe="EDM &amp; Bass" type="button">EDM / Bass</button>
+                </div>
+                <form class="vibe-custom-form" id="vibe-custom-form">
+                  <input class="input-inline-box vibe-custom-input" id="vibe-custom-input" type="text" maxlength="28" placeholder="Tự đặt gu nghe..." aria-label="Tự đặt gu nghe cá nhân" />
+                  <button class="btn btn-secondary btn-sm" type="submit">Lưu</button>
+                </form>
+              </div>
+              <div class="online-head-meta">
+                <span class="status-dot is-live"></span>
+                <span class="mono" id="online-count-label">1 đang online</span>
+              </div>
+            </div>
+            <div class="online-pills" id="home-online-list"></div>
+          </div>
+
+          <div class="section-bar">
+            <h2>Kho nhạc theo thư mục</h2>
+            <button class="see-all-link" id="home-see-all-folders" type="button">Xem tất cả</button>
+          </div>
+          <div class="mosaic-grid home-hscroll" id="home-folder-grid"></div>
+
+          <div class="section-bar admin-only">
+            <h2>Streaming &amp; Giao thức mạng LAN</h2>
+            <button class="see-all-link" id="home-see-streaming" type="button">Mở Streaming &amp; Link</button>
+          </div>
+          <div class="protocol-strip admin-only" id="home-protocol-strip"></div>
+
+          <div class="section-bar">
+            <h2>Album tiêu biểu</h2>
+            <button class="see-all-link" id="home-all-albums" type="button">Xem tất cả</button>
+          </div>
+          <div class="album-grid" id="home-album-grid"></div>
+        </section>
+
+        <!-- View 2: Smart Folder Manager -->
+        <section class="view" id="view-folders">
+          <div class="folders-layout">
+            <div class="folder-detail-pane">
+              <div class="folder-head folder-head-stacked">
+                <div class="breadcrumbs" id="breadcrumbs"></div>
+                <div class="folder-toolbar">
+                  <select class="select-pill" id="folder-sort-select" aria-label="Sắp xếp bài hát">
+                    <option value="track">Đĩa &amp; Track #</option>
+                    <option value="title">Tên bài (A–Z)</option>
+                    <option value="artist">Nghệ sĩ</option>
+                    <option value="quality">Hi-Res / MQA / DSD</option>
+                    <option value="duration">Thời lượng</option>
+                  </select>
+                  <div class="seg-group" role="group" aria-label="Chế độ hiển thị thư mục">
+                    <button class="seg-btn active" id="mode-grid-btn" type="button">Lưới</button>
+                    <button class="seg-btn" id="mode-list-btn" type="button">Danh sách</button>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="btn-folder-recursive" type="button" hidden>Tất cả bài con</button>
+                  <button class="btn btn-primary btn-sm" id="btn-play-folder" type="button" hidden>Phát tất cả</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-shuffle-folder" type="button" hidden>Trộn bài</button>
+                  <button class="btn btn-secondary btn-sm" id="btn-enqueue-folder" type="button" hidden>+ Hàng đợi</button>
+                </div>
+              </div>
+
+              <div class="folder-summary-strip mono" id="folder-summary-strip" hidden></div>
+
+              <div id="folder-filter-bar" class="filter-bar filter-bar-scroll" hidden>
+                <button class="filter-pill active" data-fmt="all" type="button">Tất cả</button>
+                <button class="filter-pill" data-fmt="hires" type="button">Hi-Res / DSD</button>
+                <button class="filter-pill" data-fmt="lossless" type="button">Lossless</button>
+                <button class="filter-pill" data-fmt=".flac" type="button">FLAC</button>
+                <button class="filter-pill" data-fmt=".wav" type="button">WAV</button>
+                <button class="filter-pill" data-fmt=".m4a" type="button">ALAC</button>
+                <button class="filter-pill" data-fmt=".dsf" type="button">DSD</button>
+                <button class="filter-pill" data-fmt=".mp3" type="button">MP3</button>
+              </div>
+
+              <div class="mosaic-grid" id="folder-subdirs"></div>
+              <div class="table-wrap" id="folder-tracks-wrap" hidden>
+                <table class="track-table">
+                  <thead>
+                    <tr>
+                      <th class="col-num">#</th>
+                      <th>Bài hát &amp; ID-Tag</th>
+                      <th class="col-album">Album</th>
+                      <th class="col-fmt">Chất lượng / Hi-Res</th>
+                      <th class="col-dur">Thời lượng</th>
+                      <th class="col-act"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="folder-tracks-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 3: Smart Library (Albums | Artists | Playlists | Genres) -->
+        <section class="view" id="view-library">
+          <div class="section-bar section-bar-tight">
+            <div class="lib-header-left">
+              <h1>Thư viện nhạc</h1>
+              <div class="seg-group" id="library-subtabs" role="tablist">
+                <button class="seg-btn active" data-libtab="albums" type="button">Album</button>
+                <button class="seg-btn" data-libtab="artists" type="button">Nghệ sĩ</button>
+                <button class="seg-btn" data-libtab="playlists" type="button">Playlist</button>
+                <button class="seg-btn" data-libtab="genres" type="button">Thể loại</button>
+              </div>
+            </div>
+            <div class="search-box-inline" id="lib-filter-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input-inline" id="lib-filter-input" type="search" placeholder="Lọc nhanh..." />
+            </div>
+          </div>
+
+          <!-- Sub-pane: Albums -->
+          <div class="lib-pane active" id="libpane-albums">
+            <div class="album-detail-panel" id="album-detail" hidden></div>
+            <div class="album-grid" id="album-grid"></div>
+            <div class="pager">
+              <button class="btn btn-secondary" id="album-load-more" type="button" hidden>Tải thêm 48 album</button>
+            </div>
+          </div>
+
+          <!-- Sub-pane: Artists -->
+          <div class="lib-pane" id="libpane-artists" hidden>
+            <div class="album-detail-panel" id="artist-detail" hidden></div>
+            <div class="artist-grid" id="artist-grid"></div>
+            <div class="pager">
+              <button class="btn btn-secondary" id="artist-load-more" type="button" hidden>Tải thêm nghệ sĩ</button>
+            </div>
+          </div>
+
+          <!-- Sub-pane: Playlists -->
+          <div class="lib-pane" id="libpane-playlists" hidden>
+            <div class="playlist-toolbar admin-only">
+              <form id="playlist-create-form" class="playlist-create-form">
+                <input class="input-inline-box" id="playlist-new-name" type="text" placeholder="Tên playlist mới (lưu từ hàng đợi hiện tại)..." required />
+                <button class="btn btn-primary btn-sm" type="submit">Lưu hàng đợi thành Playlist</button>
+              </form>
+            </div>
+            <div class="album-detail-panel" id="playlist-detail" hidden></div>
+            <div class="playlist-grid" id="playlist-grid"></div>
+          </div>
+
+          <!-- Sub-pane: Genres -->
+          <div class="lib-pane" id="libpane-genres" hidden>
+            <div class="genre-chips" id="genre-chips"></div>
+            <div class="album-detail-panel" id="genre-detail" hidden></div>
+          </div>
+        </section>
+
+        <!-- View 4: Unified Streaming Hub (TIDAL OAuth + YTM + Radio FLAC + NAA/LAN Protocols) -->
+        <section class="view" id="view-streaming">
+          <div class="section-bar section-bar-tight">
+            <div>
+              <h1>Streaming &amp; Network Sources</h1>
+              <p class="lead">Kết nối TIDAL Hi-Res/MQA, YouTube Music, Spotify và truyền Direct Stream tới DAC / HQPlayer NAA.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-streaming" type="button">Làm mới trạng thái</button>
+          </div>
+
+          <!-- Connected Streaming Accounts -->
+          <div class="accounts-strip admin-only">
+            <div class="account-box">
+              <div class="account-box-head">
+                <div>
+                  <strong>TIDAL Hi-Res &amp; MQA</strong>
+                  <div class="pane-meta" id="tidal-acct-status">Đang kiểm tra trạng thái TIDAL...</div>
+                </div>
+                <div class="platform-actions">
+                  <button class="btn btn-primary btn-sm" id="btn-tidal-connect" type="button">Đăng nhập TIDAL</button>
+                  <button class="btn btn-danger-soft btn-sm" id="btn-tidal-logout" type="button" hidden>Ngắt kết nối</button>
+                </div>
+              </div>
+              <div class="oauth-pending-box" id="tidal-oauth-box" hidden>
+                <div>Mở liên kết xác thực TIDAL và nhập mã (nếu được hỏi), hệ thống tự động nhận phiên sau khi xác nhận:</div>
+                <div class="oauth-code-row">
+                  <a class="btn btn-secondary btn-sm" id="tidal-oauth-link" href="#" target="_blank" rel="noopener">Mở trang đăng nhập TIDAL</a>
+                  <span class="spec-chip mono" id="tidal-oauth-code">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="account-box">
+              <div class="account-box-head">
+                <div>
+                  <strong>YouTube Music</strong>
+                  <div class="pane-meta" id="ytm-acct-status">Tìm bài, Thịnh hành &amp; Playlist công khai sẵn sàng • Gắn Cookie để xem Liked Songs</div>
+                </div>
+                <div class="platform-actions">
+                  <button class="btn btn-secondary btn-sm" id="btn-ytm-toggle" type="button">Đồng bộ Liked (Tùy chọn)</button>
+                  <button class="btn btn-danger-soft btn-sm" id="btn-ytm-logout" type="button" hidden>Xóa Cookie</button>
+                </div>
+              </div>
+              <form class="ytm-auth-box" id="ytm-auth-box" hidden>
+                <div class="pane-meta"><strong>Tùy chọn:</strong> Nghe &amp; tìm công khai không cần Cookie. Chỉ dán Request Headers (request <code>browse</code> từ <code>music.youtube.com</code>) khi cần đồng bộ Liked Songs cá nhân:</div>
+                <textarea class="ytm-headers-area mono" id="ytm-headers-input" rows="3" placeholder="Cookie: ...&#10;Authorization: SAPISIDHASH ..."></textarea>
+                <div class="platform-actions">
+                  <button class="btn btn-primary btn-sm" id="btn-ytm-save" type="submit">Lưu phiên YouTube Music</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Unified Multi-Source Search & Library Browser -->
+          <div class="stream-panel">
+            <div class="stream-panel-head">
+              <h2>Tìm kiếm đa nguồn</h2>
+              <div class="seg-group" id="stream-browse-tabs" role="tablist">
+                <button class="seg-btn active" data-stab="search" type="button">Tìm chung</button>
+                <button class="seg-btn" data-stab="spotify" type="button">Spotify</button>
+                <button class="seg-btn" data-stab="ytmusic" type="button">YouTube Music</button>
+                <button class="seg-btn" data-stab="radio" type="button">Radio FLAC</button>
+                <button class="seg-btn admin-only" data-stab="tidal-fav" type="button">TIDAL Yêu thích</button>
+                <button class="seg-btn admin-only" data-stab="tidal-pl" type="button">TIDAL Playlist</button>
+                <button class="seg-btn admin-only" data-stab="ytm-fav" type="button">YT Liked</button>
+                <button class="seg-btn admin-only" data-stab="ytm-pl" type="button">YT Playlist</button>
+              </div>
+            </div>
+
+            <div id="stream-search-bar-wrap">
+              <form class="search-form" id="stream-search-form">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input class="input-field-search" id="stream-search-input" type="search" placeholder="Tìm trên TIDAL Hi-Res, YouTube Music &amp; Kho nội bộ..." />
+                </div>
+                <button class="btn btn-primary" id="btn-stream-search" type="submit">Tìm kiếm</button>
+              </form>
+              <div class="filter-bar" id="stream-provider-filter">
+                <button class="filter-pill active" data-sprov="all" type="button">Tất cả nguồn</button>
+                <button class="filter-pill" data-sprov="tidal" type="button">TIDAL Hi-Res</button>
+                <button class="filter-pill" data-sprov="ytmusic" type="button">YouTube Music</button>
+                <button class="filter-pill" data-sprov="local" type="button">Kho nội bộ</button>
+              </div>
+            </div>
+
+            <div class="stream-subpanel" id="spotify-panel" hidden>
+              <div class="stream-connect-card">
+                <div>
+                  <strong>Spotify Connect &amp; Nhập Playlist / Album Spotify</strong>
+                  <div class="pane-meta">Phát trực tiếp từ Spotify App (chọn <code id="spotify-device-name">Transport này</code>) hoặc dán URL Playlist / Album / Track Spotify để lấy bản Hi-Res từ TIDAL / YouTube Music.</div>
+                </div>
+                <div class="platform-actions">
+                  <button class="btn btn-secondary btn-sm admin-only" id="btn-spotify-claim" type="button">Kích hoạt Spotify Connect</button>
+                  <a class="btn btn-secondary btn-sm" href="https://open.spotify.com" target="_blank" rel="noopener">Mở Spotify Web</a>
+                </div>
+              </div>
+              <form class="search-form" id="spotify-import-form">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10c2.7-.8 5.8-.5 8 .8M8.7 13c2.1-.6 4.6-.4 6.4.6M9.5 15.8c1.5-.4 3.3-.2 4.6.5"/></svg>
+                  <input class="input-field-search" id="spotify-import-input" type="url" placeholder="Dán URL Spotify (Playlist, Album hoặc Track)..." />
+                </div>
+                <button class="btn btn-primary" id="btn-spotify-import" type="submit">Tải danh sách</button>
+              </form>
+            </div>
+
+            <div class="stream-subpanel" id="ytm-quick-panel" hidden>
+              <form class="search-form" id="ytm-playlist-form">
+                <div class="search-input-wrap">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="fill-icon" d="m10 8 6 4-6 4z"/></svg>
+                  <input class="input-field-search" id="ytm-playlist-input" type="text" placeholder="Dán URL Playlist YouTube / YT Music (?list=...)..." />
+                </div>
+                <button class="btn btn-primary" id="btn-ytm-playlist" type="submit">Tải Playlist</button>
+              </form>
+            </div>
+
+            <div class="folder-head" id="stream-batch-bar" hidden>
+              <div class="folder-toolbar">
+                <button class="btn btn-secondary btn-sm" id="btn-stream-pl-back" type="button" hidden>← Playlist</button>
+                <span class="pane-meta" id="stream-results-meta">0 bài hát</span>
+              </div>
+              <div class="folder-toolbar">
+                <button class="btn btn-primary btn-sm" id="btn-stream-play-all" type="button">Phát tất cả</button>
+              </div>
+            </div>
+            <div class="stream-playlist-grid" id="stream-playlist-grid" hidden></div>
+            <div class="table-wrap" id="stream-results-wrap" hidden>
+              <table class="track-table">
+                <thead>
+                  <tr>
+                    <th class="col-num">#</th>
+                    <th>Bài hát / Nghệ sĩ</th>
+                    <th class="col-album">Nguồn &amp; Album</th>
+                    <th class="col-fmt">Chất lượng</th>
+                    <th class="col-dur">Thời lượng</th>
+                    <th class="col-act"></th>
+                  </tr>
+                </thead>
+                <tbody id="stream-results-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="stream-results-empty">Nhập tên bài hát hoặc ca sĩ để tìm gộp trên TIDAL, YouTube Music và kho USB — hoặc chọn Radio FLAC để nghe ngay.</div>
+          </div>
+
+          <!-- Direct URL / Spotify / YouTube Streamer -->
+          <div class="stream-panel">
+            <div class="stream-panel-head">
+              <h2>Direct Stream URL (Spotify / YT Music / Audio URL)</h2>
+              <span class="spec-chip mono">Direct Stream → DAC</span>
+            </div>
+            <form class="stream-url-form" id="stream-url-form">
+              <div class="search-input-wrap stream-url-input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <input class="input-field-search" id="stream-url-input" type="url" required placeholder="Dán URL open.spotify.com/..., music.youtube.com/..., hoặc stream FLAC/MP3/AAC..." />
+              </div>
+              <div class="stream-url-actions">
+                <button class="btn btn-primary" id="btn-stream-play" type="submit">Phát ngay</button>
+                <button class="btn btn-secondary" id="btn-stream-enqueue" type="button">+ Hàng đợi</button>
+              </div>
+            </form>
+            <div class="stream-resolved-card" id="stream-resolved-card" hidden></div>
+          </div>
+
+          <div class="section-bar admin-only">
+            <h2>Network Endpoints &amp; HQPlayer NAA</h2>
+            <span class="section-meta" id="streaming-alsa-owner">Đang dò ALSA...</span>
+          </div>
+
+          <div class="platform-list admin-only" id="streaming-platform-list"></div>
+        </section>
+
+        <!-- View 5: Search -->
+        <section class="view" id="view-search">
+          <div class="section-bar section-bar-tight">
+            <h1>Tìm kiếm kho nhạc</h1>
+          </div>
+          <form class="search-form" id="search-form">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input-field-search" id="global-search-input" type="search" placeholder="Nhập tên bài hát, ca sĩ, album, năm hoặc thư mục..." />
+            </div>
+            <button class="btn btn-primary" type="submit">Tìm</button>
+          </form>
+          <div class="filter-bar" id="search-filter-bar" hidden>
+            <button class="filter-pill active" data-scope="all" type="button">Tất cả</button>
+            <button class="filter-pill" data-scope="folders" type="button">Thư mục</button>
+            <button class="filter-pill" data-scope="tracks" type="button">Bài hát</button>
+          </div>
+          <div id="search-folders-block" hidden>
+            <div class="section-bar"><h2>Thư mục khớp</h2></div>
+            <div class="mosaic-grid" id="search-folders"></div>
+          </div>
+          <div class="section-bar" id="search-tracks-head" hidden>
+            <h2>Bài hát tìm thấy</h2>
+            <div class="folder-toolbar">
+              <span class="section-meta" id="search-count"></span>
+              <button class="btn btn-primary btn-sm" id="btn-search-play-all" type="button">Phát tất cả</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="search-tracks-wrap" hidden>
+            <table class="track-table">
+              <thead>
+                <tr>
+                  <th class="col-num">#</th>
+                  <th>Bài hát &amp; ID-Tag</th>
+                  <th class="col-album">Album</th>
+                  <th class="col-fmt">Chất lượng / Hi-Res</th>
+                  <th class="col-dur">Thời lượng</th>
+                  <th class="col-act"></th>
+                </tr>
+              </thead>
+              <tbody id="search-results-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="search-empty">Gõ từ khóa hoặc nhấn ⌘K ở bất kỳ đâu để tìm tức thời trong kho nhạc.</div>
+        </section>
+
+        <!-- View 6: UAPP Audiophile Engine & System Settings -->
+        <section class="view" id="view-system">
+          <div class="section-bar section-bar-tight">
+            <h1>Audio Engine (UAPP) &amp; Hệ thống</h1>
+            <div class="folder-toolbar">
+              <button class="btn btn-secondary btn-sm" id="btn-rescan-mpd" type="button">Rescan Library</button>
+              <button class="btn btn-primary btn-sm" id="btn-apply-uapp" type="button">Áp dụng cấu hình</button>
+            </div>
+          </div>
+
+          <div class="transport-banner" id="system-banner">
+            <div class="transport-banner-copy">
+              <h2 id="banner-dac-name">Đang dò Digital Output...</h2>
+              <p id="banner-dac-desc">Đang đọc trạng thái ALSA &amp; USB Audio...</p>
+            </div>
+            <div class="banner-status-col">
+              <span class="banner-badge mono" id="banner-state-pill">—</span>
+              <span class="spec-chip mono" id="banner-policy-pill">Bit-Perfect • MQA Passthrough</span>
+            </div>
+          </div>
+
+          <!-- UAPP Quick Presets -->
+          <div class="uapp-presets" id="uapp-presets">
+            <button class="preset-chip" data-preset="bit_perfect_pure" type="button">
+              <strong>Bit-Perfect &amp; MQA Pure</strong>
+              <span class="mono">Zero DSP • DoP • MQA Bypass • 32 MB</span>
+            </button>
+            <button class="preset-chip" data-preset="ultra_low_jitter" type="button">
+              <strong>Ultra Low-Jitter Hi-Res</strong>
+              <span class="mono">Native DSD • 64 MB • 20ms ALSA</span>
+            </button>
+            <button class="preset-chip" data-preset="optical_safe" type="button">
+              <strong>Optical S/PDIF An Toàn</strong>
+              <span class="mono">Optical Lock • Cap 96 kHz • DSD→PCM</span>
+            </button>
+          </div>
+
+          <!-- USB Physical Topology & Warnings -->
+          <div class="topo-card" id="usb-topo-card" hidden></div>
+
+          <div class="settings-grid">
+            <!-- Left Col: UAPP Audio Engine Controls -->
+            <div class="settings-col">
+              <h3 class="settings-heading">Xuất âm thanh, Bit-Perfect &amp; MQA (UAPP)</h3>
+              <div class="setting-list">
+                <label class="setting-row">
+                  <div>
+                    <strong>Digital Output ưu tiên</strong>
+                    <span>Ưu tiên USB Audio DAC hoặc khóa ngõ S/PDIF</span>
+                  </div>
+                  <select class="select-pill" id="cfg-output-mode">
+                    <option value="auto">Tự động (USB → Optical)</option>
+                    <option value="usb_only">Ưu tiên USB Audio DAC</option>
+                    <option value="optical_spdif">Khóa Optical S/PDIF / HDMI</option>
+                  </select>
+                </label>
+
+                <div class="setting-row setting-row-btn" id="row-bit-perfect" role="button" tabindex="0">
+                  <div>
+                    <strong>Bit-Perfect Mode (mixer_type "none")</strong>
+                    <span>Bypass mixer, resample, EQ &amp; ReplayGain hoàn toàn</span>
+                  </div>
+                  <span class="beatly-switch is-on" id="sw-bit-perfect"></span>
+                </div>
+
+                <div class="setting-row setting-row-btn" id="row-mqa-pass" role="button" tabindex="0">
+                  <div>
+                    <strong>MQA Passthrough (Core Bypass)</strong>
+                    <span>Core Bypass 24-bit giữ nguyên cờ MQA cho DAC giải mã</span>
+                  </div>
+                  <span class="beatly-switch is-on" id="sw-mqa-pass"></span>
+                </div>
+
+                <label class="setting-row">
+                  <div>
+                    <strong>DSD Mode</strong>
+                    <span>DoP (chuẩn phổ thông), Native DSD Direct hoặc convert PCM</span>
+                  </div>
+                  <select class="select-pill" id="cfg-dsd-mode">
+                    <option value="dop">DoP (DSD over PCM)</option>
+                    <option value="native">Native DSD Direct</option>
+                    <option value="pcm">Convert DSD → PCM</option>
+                  </select>
+                </label>
+
+                <div class="setting-row setting-row-btn" id="row-thesycon" role="button" tabindex="0">
+                  <div>
+                    <strong>Thesycon / XMOS DSD Workaround</strong>
+                    <span>Triệt nhiễu pop/click khi chuyển track DSD trên chip XMOS/Thesycon</span>
+                  </div>
+                  <span class="beatly-switch" id="sw-thesycon"></span>
+                </div>
+
+                <label class="setting-row">
+                  <div>
+                    <strong>Sample Rate tối đa</strong>
+                    <span>Native trực tiếp hoặc giới hạn 96/192 kHz cho Optical S/PDIF</span>
+                  </div>
+                  <select class="select-pill" id="cfg-max-rate">
+                    <option value="0">Native (Không giới hạn)</option>
+                    <option value="384000">384 kHz</option>
+                    <option value="192000">192 kHz</option>
+                    <option value="96000">96 kHz (Optical Safe)</option>
+                    <option value="48000">48 kHz</option>
+                  </select>
+                </label>
+              </div>
+
+              <h3 class="settings-heading" style="margin-top:22px;">Buffer &amp; ALSA DMA</h3>
+              <div class="setting-list">
+                <label class="setting-row">
+                  <div>
+                    <strong>MPD RAM Audio Buffer</strong>
+                    <span>Nạp trước vào RAM giúp giảm Disk &amp; Network Jitter</span>
+                  </div>
+                  <select class="select-pill" id="cfg-audio-buffer">
+                    <option value="4096">4 MB (Nhanh)</option>
+                    <option value="8192">8 MB</option>
+                    <option value="16384">16 MB</option>
+                    <option value="32768">32 MB (Khuyên dùng)</option>
+                    <option value="65536">64 MB (Hi-Res / DSD)</option>
+                  </select>
+                </label>
+
+                <label class="setting-row">
+                  <div>
+                    <strong>ALSA Ring Buffer Time</strong>
+                    <span>Bộ đệm vòng ALSA (lớn hơn = ổn định, chống dropout)</span>
+                  </div>
+                  <select class="select-pill" id="cfg-alsa-buffer">
+                    <option value="100000">100 ms (Low Latency)</option>
+                    <option value="250000">250 ms</option>
+                    <option value="500000">500 ms (Chuẩn Bit-Perfect)</option>
+                    <option value="1000000">1000 ms (Siêu ổn định)</option>
+                  </select>
+                </label>
+
+                <label class="setting-row">
+                  <div>
+                    <strong>ALSA Period Time</strong>
+                    <span>Chu kỳ ngắt DMA mỗi gói âm thanh tới DAC</span>
+                  </div>
+                  <select class="select-pill" id="cfg-alsa-period">
+                    <option value="10000">10 ms</option>
+                    <option value="20000">20 ms</option>
+                    <option value="50000">50 ms (Khuyên dùng)</option>
+                    <option value="100000">100 ms</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Right Col: Jitter, Hardware & Telemetry -->
+            <div class="settings-col">
+              <h3 class="settings-heading">Clock Stability &amp; Hardware Tuning</h3>
+              <div class="setting-list">
+                <label class="setting-row">
+                  <div>
+                    <strong>CPU Governor (Clock Stability)</strong>
+                    <span>Performance khóa xung cố định, triệt tiêu jitter đổi xung</span>
+                  </div>
+                  <select class="select-pill" id="cfg-cpu-gov">
+                    <option value="performance">Performance (Khóa xung)</option>
+                    <option value="schedutil">Schedutil (Cân bằng)</option>
+                    <option value="ondemand">Ondemand (Tiết kiệm)</option>
+                  </select>
+                </label>
+
+                <div class="setting-row setting-row-btn" id="row-usb-suspend" role="button" tabindex="0">
+                  <div>
+                    <strong>Khóa USB Autosuspend (-1)</strong>
+                    <span>Giữ nguồn USB liên tục, tránh pop/click khi DAC wake-up</span>
+                  </div>
+                  <span class="beatly-switch is-on" id="sw-usb-suspend"></span>
+                </div>
+
+                <div class="setting-row setting-row-btn" id="row-irq-iso" role="button" tabindex="0">
+                  <div>
+                    <strong>Cô lập IRQ USB Audio</strong>
+                    <span>Tách ngắt USB Audio xHCI khỏi luồng mạng &amp; Storage I/O</span>
+                  </div>
+                  <span class="beatly-switch is-on" id="sw-irq-iso"></span>
+                </div>
+
+                <div class="setting-row setting-row-btn" id="row-bt-off" role="button" tabindex="0">
+                  <div>
+                    <strong>Tắt Bluetooth (Giảm nhiễu EMI)</strong>
+                    <span>Giữ nhiễu sóng RF ở mức tối thiểu khi nghe Bit-Perfect</span>
+                  </div>
+                  <span class="beatly-switch is-on" id="sw-bt-off"></span>
+                </div>
+
+                <div class="setting-row setting-row-btn" id="row-gapless" role="button" tabindex="0">
+                  <div>
+                    <strong>Gapless Playback</strong>
+                    <span>Phát liền mạch các album Live / Concert / Classical</span>
+                  </div>
+                  <span class="beatly-switch is-on" id="sw-gapless"></span>
+                </div>
+
+                <div class="setting-row setting-row-btn" id="row-meta-online" role="button" tabindex="0">
+                  <div>
+                    <strong>Ảnh Nghệ sĩ &amp; Thông tin Online (Free DB)</strong>
+                    <span>Tự tra Deezer, Wikipedia &amp; MusicBrainz cho thông tin còn thiếu (cache SQLite)</span>
+                  </div>
+                  <span class="beatly-switch is-on" id="sw-meta-online"></span>
+                </div>
+
+                <div class="setting-row setting-row-btn" id="sys-theme-row" role="button" tabindex="0">
+                  <div>
+                    <strong>Giao diện tối (Slate Dark)</strong>
+                    <span>Chuyển giữa nền sáng và nền tối giảm chói</span>
+                  </div>
+                  <span class="beatly-switch" id="sys-theme-switch"></span>
+                </div>
+              </div>
+
+              <h3 class="settings-heading" style="margin-top:22px;">Tính năng &amp; Tiết kiệm điện (Modular Services)</h3>
+              <div class="setting-card-box service-power-card">
+                <div class="service-power-head">
+                  <span class="pane-meta" id="sys-power-summary">Đang đọc trạng thái dịch vụ...</span>
+                  <div class="service-power-actions">
+                    <button class="btn btn-secondary btn-sm" id="btn-eco-standby" type="button">Eco Mode (Tắt phụ)</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-enable-endpoints" type="button">Bật hết Audio</button>
+                  </div>
+                </div>
+                <div class="setting-list" id="sys-services-list"></div>
+              </div>
+
+              <h3 class="settings-heading" style="margin-top:22px;">Quản lý Người dùng &amp; Phân quyền</h3>
+              <div class="setting-card-box service-power-card" id="sys-users-card">
+                <div class="pane-meta">Tài khoản <strong>Admin</strong> giữ quyền điều khiển DAC &amp; toàn hệ thống. Tài khoản Listener chỉ được duyệt thư mục, thư viện và nghe trên thiết bị cá nhân (~10 người dùng song song).</div>
+                <form class="user-create-form" id="user-create-form">
+                  <input class="input-inline-box" id="user-new-name" type="text" required minlength="2" maxlength="32" placeholder="Tên đăng nhập (vd: khach01)" autocomplete="off" />
+                  <input class="input-inline-box" id="user-new-pass" type="password" required minlength="4" maxlength="128" placeholder="Mật khẩu (>= 4 ký tự)" autocomplete="new-password" />
+                  <button class="btn btn-primary btn-sm" id="btn-user-create" type="submit">+ Thêm người nghe</button>
+                </form>
+                <div class="setting-list" id="sys-users-list"></div>
+              </div>
+
+              <h3 class="settings-heading" style="margin-top:22px;">Đường tín hiệu &amp; Telemetry thực tế</h3>
+              <div class="setting-card-box">
+                <div class="signal-chain" id="sys-signal-chain"></div>
+                <dl class="sys-dl" id="sys-page-dl" style="margin-top:14px;"></dl>
+                <div class="raw-label">Trạng thái ALSA hw_params</div>
+                <pre class="raw-box mono" id="sys-hw-params-raw">closed</pre>
+              </div>
+
+              <div class="sys-account-actions">
+                <button class="btn btn-danger-soft admin-only" id="btn-sys-poweroff" type="button">Turn Off hệ thống (Nghỉ ngơi)</button>
+                <button class="btn btn-danger-soft" id="sys-logout-btn" type="button" hidden>Đăng xuất</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Column 3: Right Inspector Panel -->
+    <div class="inspector-backdrop" id="inspector-backdrop" hidden></div>
+    <aside class="inspector" id="inspector">
+      <div class="inspector-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="queue" role="tab" type="button">
+          Hàng đợi <span class="tab-count mono" id="inspector-queue-count">0</span>
+        </button>
+        <button class="tab-btn admin-only" data-tab="signal" role="tab" type="button">Đường tín hiệu</button>
+        <button class="inspector-close-btn" id="inspector-close-btn" type="button" aria-label="Đóng bảng bên phải" title="Đóng">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="inspector-pane active" id="pane-queue">
+        <div class="pane-toolbar">
+          <span class="pane-meta" id="queue-zone-note">Thiết bị này</span>
+          <div class="pane-toolbar-actions">
+            <button class="see-all-link admin-only" id="btn-save-queue-pl" type="button">Lưu Playlist</button>
+            <button class="see-all-link" id="btn-clear-queue" type="button">Xóa Queue</button>
+          </div>
+        </div>
+        <div class="queue-list" id="queue-list"></div>
+      </div>
+
+      <div class="inspector-pane admin-only" id="pane-signal">
+        <div class="signal-chain" id="signal-chain"></div>
+        <div class="safety-note">
+          <strong>Gain Lock:</strong> <code class="mono" id="safety-mixer-note">mixer_type "none"</code> xuất Bit-Perfect 100%. Chỉnh âm lượng trực tiếp trên <strong>DAC / Pre-amp</strong>.
+        </div>
+        <dl class="sys-dl" id="sys-dl"></dl>
+        <div class="raw-label">ALSA hw_params</div>
+        <pre class="raw-box mono" id="hw-params-raw">closed</pre>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Persistent Bottom Transport Bar WITH SEEKER on both Desktop & Mobile -->
+  <footer class="transport" id="transport" hidden>
+    <button class="np-mini" id="open-focus-btn" type="button" title="Mở màn hình Đang phát &amp; Playing Queue">
+      <span class="np-cover-box"><img id="pb-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3F5F8'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%231D4ED8' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%231D4ED8'/%3E%3C/svg%3E" alt="Bìa đĩa đang phát" /></span>
+      <span class="np-copy">
+        <strong id="pb-title">Chờ phát</strong>
+        <span class="np-meta-row">
+          <span id="pb-artist">Idle</span>
+          <span class="badge-slot" id="pb-badges"></span>
+        </span>
+      </span>
+    </button>
+
+    <div class="tp-center">
+      <div class="tp-controls">
+        <button class="icon-btn tp-extra-btn" id="btn-random" type="button" title="Phát ngẫu nhiên" aria-label="Phát ngẫu nhiên">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+        <button class="icon-btn tp-prev-btn" id="btn-prev" type="button" title="Bài trước (←)" aria-label="Bài trước">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path class="fill-icon" d="M18 5 8 12l10 7z"/></svg>
+        </button>
+        <button class="play-circle" id="btn-toggle" type="button" title="Phát / Tạm dừng (Space)" aria-label="Phát hoặc tạm dừng">
+          <svg viewBox="0 0 24 24" id="play-icon" aria-hidden="true"><path class="fill-icon" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-next" type="button" title="Bài tiếp (→)" aria-label="Bài tiếp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14"/><path class="fill-icon" d="M6 5l10 7-10 7z"/></svg>
+        </button>
+        <button class="icon-btn tp-extra-btn" id="btn-repeat" type="button" title="Lặp lại" aria-label="Lặp lại">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+      <div class="tp-scrub">
+        <span class="t-num mono" id="pb-elapsed">0:00</span>
+        <input type="range" id="pb-seek" min="0" max="100" value="0" step="0.5" aria-label="Tua thời gian bài hát" />
+        <span class="t-num mono" id="pb-duration">0:00</span>
+      </div>
+    </div>
+
+    <div class="tp-right">
+      <span class="fmt-tag mono" id="pb-format">—</span>
+      <span class="zone-tag" id="pb-zone-tag">—</span>
+      <button class="icon-btn" id="btn-open-upnext" type="button" title="Xem bài tiếp theo" aria-label="Xem bài tiếp theo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-stop" type="button" title="Dừng hẳn" aria-label="Dừng phát">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fill-icon" x="6" y="6" width="12" height="12" rx="1.8"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navbar -->
+  <nav class="mobile-navbar" id="mobile-navbar" aria-label="Thanh điều hướng di động" hidden>
+    <button class="mobile-nav-item active" data-view="home" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Trang chủ</span>
+    </button>
+    <button class="mobile-nav-item" data-view="folders" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2 2 0 0 1 5 4.5h4.5l2 2H19a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Thư mục</span>
+    </button>
+    <button class="mobile-nav-item" data-view="library" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+      <span>Thư viện</span>
+    </button>
+    <button class="mobile-nav-item" data-view="streaming" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle class="fill-icon" cx="12" cy="20" r="1.4"/></svg>
+      <span>Streaming</span>
+    </button>
+    <button class="mobile-nav-item admin-only" data-view="system" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+      <span>UAPP</span>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Focus / Now Playing Sheet WITH AMBIENT ARTWORK & TOGGLEABLE QUEUE -->
+  <div class="focus-sheet" id="focus-sheet" hidden>
+    <div class="focus-backdrop" id="focus-backdrop"></div>
+    <div class="focus-scrim" aria-hidden="true"></div>
+    <div class="focus-topbar">
+      <button class="circle-icon-btn focus-circle-btn" id="focus-close" type="button" aria-label="Thu gọn màn hình Đang phát">
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="focus-topbar-center">
+        <span class="focus-heading">Đang phát</span>
+        <span class="focus-zone" id="focus-zone">Thiết bị này</span>
+      </div>
+      <div class="focus-topbar-actions">
+        <button class="focus-queue-btn" id="focus-queue-toggle-btn" type="button" title="Ẩn / Hiện danh sách phát tiếp (Playing Queue)" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span>Hàng đợi (<span id="focus-top-qcount">0</span>)</span>
+        </button>
+        <button class="circle-icon-btn focus-circle-btn" id="focus-tag-btn" type="button" title="Xem ID-Tag bài hát" aria-label="Xem ID-Tag bài hát">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile tab switcher inside Now Playing -->
+    <div class="focus-mobile-tabs" id="focus-mobile-tabs">
+      <button class="seg-btn active" data-ftab="player" type="button">Đang phát</button>
+      <button class="seg-btn" data-ftab="queue" type="button">Bài tiếp theo (<span id="focus-mobile-qcount">0</span>)</button>
+    </div>
+
+    <div class="focus-body" id="focus-body">
+      <div class="focus-player-pane active" id="focus-player-pane">
+        <div class="focus-sleeve">
+          <img id="focus-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23F3F5F8'/%3E%3Ccircle cx='64' cy='64' r='34' fill='none' stroke='%231D4ED8' stroke-width='2.5'/%3E%3Ccircle cx='64' cy='64' r='14' fill='none' stroke='%2398A2B3' stroke-width='2'/%3E%3Ccircle cx='64' cy='64' r='5' fill='%231D4ED8'/%3E%3C/svg%3E" alt="Bìa đĩa lớn" />
+        </div>
+
+        <div class="focus-controls-col">
+          <div class="focus-info">
+            <h2 id="focus-title">Chưa phát</h2>
+            <div class="focus-artist" id="focus-artist">—</div>
+            <div class="focus-album" id="focus-album">—</div>
+            <div class="focus-badge-row">
+              <span class="badge-slot" id="focus-badges"></span>
+              <span class="focus-signal mono" id="focus-signal">Sẵn sàng truyền số</span>
+            </div>
+          </div>
+
+          <div class="focus-scrub-block">
+            <input type="range" id="focus-seek" min="0" max="100" value="0" step="0.5" aria-label="Tua bài hát" />
+            <div class="focus-times">
+              <span class="t-num mono" id="focus-elapsed">0:00</span>
+              <span class="t-num mono" id="focus-duration">0:00</span>
+            </div>
+          </div>
+
+          <div class="focus-transport-row">
+            <button class="icon-btn" id="focus-random" type="button" title="Ngẫu nhiên" aria-label="Ngẫu nhiên">
+              <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </button>
+            <button class="icon-btn focus-step-btn" id="focus-prev" type="button" title="Bài trước" aria-label="Bài trước">
+              <svg viewBox="0 0 24 24"><path d="M6 5v14"/><path class="fill-icon" d="M18 5 8 12l10 7z"/></svg>
+            </button>
+            <button class="focus-play-circle" id="focus-toggle" type="button" title="Phát / Tạm dừng" aria-label="Phát hoặc tạm dừng">
+              <svg viewBox="0 0 24 24" id="focus-play-icon"><path class="fill-icon" d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="icon-btn focus-step-btn" id="focus-next" type="button" title="Bài tiếp" aria-label="Bài tiếp">
+              <svg viewBox="0 0 24 24"><path d="M18 5v14"/><path class="fill-icon" d="M6 5l10 7-10 7z"/></svg>
+            </button>
+            <button class="icon-btn" id="focus-repeat" type="button" title="Lặp lại" aria-label="Lặp lại">
+              <svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+
+          <div class="focus-bottom-links">
+            <button class="focus-pill-action admin-only" id="focus-save-pl-btn" type="button">
+              <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+              <span>Lưu Playlist</span>
+            </button>
+            <button class="focus-pill-action admin-only" id="focus-signal-btn" type="button">
+              <svg viewBox="0 0 24 24"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>
+              <span>Đường tín hiệu</span>
+            </button>
+            <button class="focus-pill-action" id="focus-stop-btn" type="button">
+              <svg viewBox="0 0 24 24"><rect class="fill-icon" x="6" y="6" width="12" height="12" rx="2"/></svg>
+              <span>Dừng phát</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Next Songs Queue Panel -->
+      <div class="focus-queue-pane" id="focus-queue-pane">
+        <div class="focus-queue-head">
+          <div>
+            <h3>Bài tiếp theo (Playing Queue)</h3>
+            <span class="pane-meta" id="focus-queue-meta">0 bài trong hàng đợi</span>
+          </div>
+          <div class="folder-toolbar">
+            <button class="see-all-link" id="focus-clear-queue" type="button">Xóa hết</button>
+            <button class="see-all-link" id="focus-hide-queue" type="button">Ẩn</button>
+          </div>
+        </div>
+        <div class="focus-queue-list" id="focus-queue-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track ID-Tag & File Technical Inspector Modal -->
+  <div class="cmd-overlay" id="tag-modal-overlay" hidden>
+    <div class="cmd-dialog tag-modal" role="dialog" aria-modal="true" aria-label="Thông tin ID-Tag bài hát">
+      <div class="cmd-input-row">
+        <strong style="flex:1;font-size:15px;">Chi tiết ID-Tag &amp; Thông số kỹ thuật</strong>
+        <button class="see-all-link" id="tag-modal-close" type="button">Đóng</button>
+      </div>
+      <div class="tag-modal-body" id="tag-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cmd+K Quick Search Palette -->
+  <div class="cmd-overlay" id="cmd-overlay" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cmd-input" type="search" placeholder="Tìm bài hát, album, ca sĩ hoặc thư mục..." autocomplete="off" />
+        <button class="see-all-link" id="cmd-close" type="button">Esc</button>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <audio id="local-audio" preload="metadata"></audio>
+
+  <script src="/app.js?v=3.28"></script>
+</body>
+</html>
